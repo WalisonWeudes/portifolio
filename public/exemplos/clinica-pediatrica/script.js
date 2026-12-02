@@ -10,13 +10,21 @@ const intro = $('#intro')
 const goLive = () => root.classList.add('is-live')
 if (root.classList.contains('intro-play')) {
   root.style.overflow = 'hidden'
-  // a trilha desenhada é esticada para a tela (caixa de 1000x400); o voo do
-  // bem-te-vi usa pixels, então o caminho é convertido para o tamanho da tela
+  // o caminho (desenhado numa caixa de 1000x400) é convertido para pixels da tela.
+  // Em telas altas (celular em pé) a altura do voo fica proporcional à largura e
+  // centralizada, para a trilha não virar um zigue-zague esticado.
   const bird = $('.intro__bird')
-  if (bird) {
-    const sx = innerWidth / 1000
-    const sy = innerHeight / 400
-    const d = $('#introPath').getAttribute('d').replace(/(-?\d+(?:\.\d+)?)\s*,?\s*(-?\d+(?:\.\d+)?)/g, (_, x, y) => `${(x * sx).toFixed(1)} ${(y * sy).toFixed(1)}`)
+  const trail = $('#introPath')
+  if (bird && trail) {
+    const W = innerWidth, H = innerHeight
+    const band = Math.min(H, Math.max(W * 0.75, 300))
+    const sx = W / 1000
+    const sy = band / 400
+    const oy = (H - band) / 2
+    const d = trail.getAttribute('d').replace(/(-?\d+(?:\.\d+)?)\s*,?\s*(-?\d+(?:\.\d+)?)/g, (_, x, y) => `${(x * sx).toFixed(1)} ${(y * sy + oy).toFixed(1)}`)
+    trail.setAttribute('d', d)
+    trail.setAttribute('pathLength', '1')
+    trail.ownerSVGElement.setAttribute('viewBox', `0 0 ${W} ${H}`)
     bird.style.offsetPath = `path('${d}')`
   }
   // a cortina sobe em 4,3 s (CSS); o site entra logo depois
