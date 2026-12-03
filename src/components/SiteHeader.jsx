@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { RESUME_URL, dockItems, topbarLinks } from '../data/content'
+import { PHONE, RESUME_URL, dockItems, topbarLinks } from '../data/content'
 import { LOCALES, setLocale, useI18n } from '../i18n'
-import { goToSection } from '../utils/goToSection'
-import { scrollToTarget, startSmoothScroll } from '../utils/smoothScroll'
+import { goToSection, scrollToSection } from '../utils/goToSection'
+import { startSmoothScroll } from '../utils/smoothScroll'
 import { sceneTop } from '../hooks/useScrollScenes'
 
 const formatClock = () =>
@@ -14,11 +14,13 @@ const formatClock = () =>
 
 const toTop = (event) => {
   event.preventDefault()
-  scrollToTarget(0)
+  history.pushState(null, '', '#inicio')
+  scrollToSection(document.getElementById('inicio'))
 }
 
 const linkClass = (item, active) =>
-  [item.featured && 'is-featured', active === item.href && 'is-active'].filter(Boolean).join(' ') || undefined
+  [item.featured && 'is-featured', item.cta && 'is-cta', active === item.href && 'is-active'].filter(Boolean).join(' ') ||
+  undefined
 
 export default function SiteHeader() {
   const { t, locale } = useI18n()
@@ -136,6 +138,20 @@ export default function SiteHeader() {
         onClick={toTop}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </a>
+
+      {/* celular: atalho fixo para falar comigo (some quando o contato já está na tela) */}
+      <a
+        className={`quick-contact${showTop && active !== '#contato' ? ' is-visible' : ''}`}
+        href={PHONE.href}
+        target="_blank"
+        rel="noreferrer"
+        tabIndex={showTop && active !== '#contato' ? 0 : -1}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20.5Zm5-6.7c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.9-2c-.2-.6-.5-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
+        </svg>
+        <span>{t('contact.quick')}</span>
       </a>
 
       <nav className="dock" aria-label={t('nav.quick')}>
