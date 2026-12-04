@@ -27,7 +27,7 @@ export default function StackSection() {
             borderGlow={0.8}
             proximity={60}
           >
-            <span className="stack__num">{group.number}</span>
+            <span className="stack__num" aria-hidden="true">{group.number}</span>
             <h3>{tr(group.title)}</h3>
             <ul>
               {group.items.map((item, i) => (

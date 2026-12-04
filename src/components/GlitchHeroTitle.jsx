@@ -9,6 +9,7 @@ export default function GlitchHeroTitle() {
   const endTimer = useRef(null)
 
   const triggerGlitch = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (glitching.current) return
     glitching.current = true
     setIsGlitching(true)
@@ -19,6 +20,10 @@ export default function GlitchHeroTitle() {
   }, [])
 
   useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (reduce) return
+
     let glitchTimer
     let frame = null
     let tilt = { x: 0, y: 0 }
@@ -44,16 +49,14 @@ export default function GlitchHeroTitle() {
       }, 6000 + Math.random() * 4000)
     }
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      glitchTimer = setTimeout(() => {
-        triggerGlitch()
-        scheduleGlitch()
-      }, 4500)
-    }
-    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    glitchTimer = setTimeout(() => {
+      triggerGlitch()
+      scheduleGlitch()
+    }, 4500)
+    if (fine) window.addEventListener('mousemove', onMouseMove, { passive: true })
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove)
+      if (fine) window.removeEventListener('mousemove', onMouseMove)
       cancelAnimationFrame(frame)
       clearTimeout(endTimer.current)
       clearTimeout(glitchTimer)

@@ -14,9 +14,12 @@ export function decode(el, { duration = 750 } = {}) {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
   const nodes = []
   while (walker.nextNode()) {
-    if (walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode)
+    const node = walker.currentNode
+    // não corrompe o texto acessível (.kt__sr) lido por leitores de tela
+    if (node.parentElement?.closest('.kt__sr')) continue
+    if (node.nodeValue.trim()) nodes.push(node)
   }
-  if (!nodes.length) return
+  if (!nodes.length) return () => {}
 
   const originals = nodes.map((n) => n.nodeValue)
   const total = originals.reduce((sum, s) => sum + s.length, 0)
@@ -31,6 +34,12 @@ export function decode(el, { duration = 750 } = {}) {
   el.dataset.decoding = '1'
   const start = performance.now()
   let lastSwap = 0
+  let raf = 0
+
+  const restore = () => {
+    nodes.forEach((node, n) => (node.nodeValue = originals[n]))
+    delete el.dataset.decoding
+  }
 
   const frame = (now) => {
     const p = Math.min(1, (now - start) / duration)
@@ -46,13 +55,15 @@ export function decode(el, { duration = 750 } = {}) {
         node.nodeValue = out
       })
     }
-    if (p < 1) requestAnimationFrame(frame)
-    else {
-      nodes.forEach((node, n) => (node.nodeValue = originals[n]))
-      delete el.dataset.decoding
-    }
+    if (p < 1) raf = requestAnimationFrame(frame)
+    else restore()
   }
-  requestAnimationFrame(frame)
+  raf = requestAnimationFrame(frame)
+
+  return () => {
+    cancelAnimationFrame(raf)
+    restore()
+  }
 }
 
 const HERO_SELECTOR = '.hero h1 .word, .hero .eyebrow, .hero__meta > span, .topbar__role span'
@@ -77,10 +88,16 @@ const SECTION_SELECTOR = [
 export function useDecode() {
   useEffect(() => {
     let readyTimer
+    const itemTimers = []
+    const cleanups = []
+    const run = (el, opts) => {
+      const stop = decode(el, opts)
+      if (typeof stop === 'function') cleanups.push(stop)
+    }
     const onReady = () => {
       readyTimer = setTimeout(() => {
         document.querySelectorAll(HERO_SELECTOR).forEach((el, i) => {
-          setTimeout(() => decode(el, { duration: 900 }), i * 70)
+          itemTimers.push(setTimeout(() => run(el, { duration: 900 }), i * 70))
         })
       }, 250)
     }
@@ -92,7 +109,7 @@ export function useDecode() {
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue
-            decode(entry.target)
+            run(entry.target)
             observer.unobserve(entry.target)
           }
         },
@@ -104,6 +121,8 @@ export function useDecode() {
     return () => {
       window.removeEventListener('site:ready', onReady)
       clearTimeout(readyTimer)
+      itemTimers.forEach(clearTimeout)
+      cleanups.forEach((stop) => stop())
       observer?.disconnect()
     }
   }, [])

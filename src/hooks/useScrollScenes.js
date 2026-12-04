@@ -16,6 +16,22 @@ const FILL_SELECTOR = 'section h2'
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v)
 
+// Topos naturais de todas as cenas numa passada só (para quem consulta a cada
+// quadro de scroll, como o header): uma leitura por filho em vez de N×filhos.
+export function sceneTops() {
+  const tops = new Map()
+  const first = document.getElementById(SCENE_IDS[0])
+  if (!first || !document.documentElement.classList.contains('has-scenes')) return tops
+  const parent = first.parentElement
+  let top = parent.getBoundingClientRect().top + window.scrollY
+  for (const child of parent.children) {
+    if (child.id) tops.set(child, top)
+    const pos = getComputedStyle(child).position
+    if (pos !== 'fixed' && pos !== 'absolute') top += child.offsetHeight
+  }
+  return tops
+}
+
 // Topo "natural" (sem sticky) de uma seção-cena: soma das alturas das anteriores.
 // Necessário porque uma seção presa (sticky) informa a posição presa, não a real.
 export function sceneTop(el) {
@@ -76,35 +92,55 @@ export function useScrollScenes() {
       h.classList.add('scrub-fill')
     }
 
+    // listas em cache: o DOM só muda na troca de idioma (o MutationObserver refaz)
+    let openEls = []
+    let fillEls = []
+    const collect = () => {
+      openEls = [...document.querySelectorAll(OPEN_SELECTOR)]
+      fillEls = [...document.querySelectorAll(FILL_SELECTOR)]
+      fillEls.forEach(indexHeading)
+      openEls.forEach((el) => el.classList.add('scrub-open'))
+    }
+
+    // escreve só quando o valor muda (cada escrita invalida o estilo do elemento)
+    const written = new WeakMap()
+    const write = (el, prop, val) => {
+      let m = written.get(el)
+      if (!m) written.set(el, (m = {}))
+      if (m[prop] === val) return
+      m[prop] = val
+      el.style.setProperty(prop, val)
+    }
+
+    // Primeiro TODAS as leituras de layout, depois TODAS as escritas.
+    // Intercalar getBoundingClientRect com setProperty forçava um relayout
+    // completo da página por elemento, a cada quadro de scroll (~60 ms/quadro).
     const update = () => {
       frame = null
 
+      const coverTops = scenes.map((el) => el.getBoundingClientRect().top)
+      const openTops = openEls.map((el) => el.getBoundingClientRect().top)
+      const fillTops = fillEls.map((el) => el.getBoundingClientRect().top)
+
       // 1. cobertura: quanto a próxima seção já subiu sobre esta
       for (let i = 0; i < scenes.length - 1; i += 1) {
-        const nextTop = scenes[i + 1].getBoundingClientRect().top
-        const cover = clamp01(1 - nextTop / vh)
-        const prev = scenes[i].style.getPropertyValue('--cover')
-        const val = cover.toFixed(3)
-        if (prev !== val) scenes[i].style.setProperty('--cover', val)
+        write(scenes[i], '--cover', clamp01(1 - coverTops[i + 1] / vh).toFixed(2))
       }
 
-      // 2. imagens que abrem (só as perto da tela)
-      for (const el of document.querySelectorAll(OPEN_SELECTOR)) {
-        const r = el.getBoundingClientRect()
-        if (r.top > vh * 2) continue // abaixo da tela: ainda não importa (acima: termina em 1)
-        // abre enquanto o topo vai de 100% a 35% da tela
-        const open = clamp01((vh - r.top) / (vh * 0.65))
-        el.style.setProperty('--open', (1 - (1 - open) ** 2).toFixed(3))
-        el.classList.add('scrub-open')
+      // 2. imagens que abrem enquanto o topo vai de 100% a 35% da tela
+      // (abaixo de 2 telas ainda não importa; acima, termina em 1)
+      for (let i = 0; i < openEls.length; i += 1) {
+        const top = openTops[i]
+        if (top > vh * 2) continue
+        const open = clamp01((vh - top) / (vh * 0.65))
+        write(openEls[i], '--open', (1 - (1 - open) ** 2).toFixed(3))
       }
 
-      // 3. títulos que se preenchem
-      for (const h of document.querySelectorAll(FILL_SELECTOR)) {
-        const r = h.getBoundingClientRect()
-        if (r.top > vh * 2) continue // abaixo da tela: ainda não importa (acima: termina em 1)
-        indexHeading(h)
-        // preenche enquanto o título sobe de 90% a 30% da tela
-        h.style.setProperty('--fill', clamp01((vh * 0.9 - r.top) / (vh * 0.6)).toFixed(3))
+      // 3. títulos que se preenchem enquanto sobem de 90% a 30% da tela
+      for (let i = 0; i < fillEls.length; i += 1) {
+        const top = fillTops[i]
+        if (top > vh * 2) continue
+        write(fillEls[i], '--fill', clamp01((vh * 0.9 - top) / (vh * 0.6)).toFixed(2))
       }
     }
 
@@ -116,12 +152,21 @@ export function useScrollScenes() {
     scenes.forEach((el) => ro.observe(el))
     window.addEventListener('resize', layout)
     window.addEventListener('scroll', schedule, { passive: true })
-    // troca de idioma recria as letras dos títulos
-    const mo = new MutationObserver(schedule)
+    // troca de idioma recria as letras dos títulos: refaz as listas (agrupado)
+    let collectTimer = null
+    const mo = new MutationObserver(() => {
+      clearTimeout(collectTimer)
+      collectTimer = setTimeout(() => {
+        collect()
+        schedule()
+      }, 50)
+    })
     mo.observe(document.querySelector('.site-shell') || document.body, { childList: true, subtree: true })
+    collect()
     layout()
 
     return () => {
+      clearTimeout(collectTimer)
       ro.disconnect()
       mo.disconnect()
       window.removeEventListener('resize', layout)

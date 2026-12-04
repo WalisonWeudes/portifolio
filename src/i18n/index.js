@@ -85,6 +85,8 @@ const dict = {
     'figma.wire': 'ESQUEMA',
     'figma.preview': 'PRÉVIA',
     'nav.top': 'Voltar ao topo',
+    'skip.content': 'Ir para o conteúdo',
+    'vplayer.closeAria': 'Fechar vídeo',
 
     'products.label': 'Produtos — Sites sob medida',
     'products.title1': 'O QUE EU',
@@ -214,6 +216,8 @@ const dict = {
     'figma.wire': 'WIREFRAME',
     'figma.preview': 'PREVIEW',
     'nav.top': 'Back to top',
+    'skip.content': 'Skip to content',
+    'vplayer.closeAria': 'Close video',
 
     'products.label': 'Products — Custom websites',
     'products.title1': 'WHAT I',

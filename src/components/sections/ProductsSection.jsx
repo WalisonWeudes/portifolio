@@ -3,6 +3,7 @@ import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard'
 import { ProductThumb } from '../ProductPreview'
 import { products } from '../../data/content'
 import { useI18n } from '../../i18n'
+import { goToSection } from '../../utils/goToSection'
 import './ProductsSection.css'
 
 export default function ProductsSection() {
@@ -38,7 +39,7 @@ export default function ProductsSection() {
             borderGlow={0.8}
             proximity={60}
           >
-            <span className="product-card__num">{String(index + 1).padStart(2, '0')}</span>
+            <span className="product-card__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <small className="product-card__tag">{tr(product.tag)}</small>
             <h3>{tr(product.title)}</h3>
             <p>{tr(product.description)}</p>
@@ -54,8 +55,14 @@ export default function ProductsSection() {
             )}
             <footer className="product-card__foot">
               {product.href ? (
-                <a className="product-card__view" href={product.href} target="_blank" rel="noreferrer">
-                  {t('products.view')} ↗
+                <a
+                  className="product-card__view"
+                  href={product.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t('products.view')}: ${tr(product.title)} (${t('products.newTab')})`}
+                >
+                  {t('products.view')} <span aria-hidden="true">↗</span>
                 </a>
               ) : (
                 <span className="product-card__soon">
@@ -63,8 +70,13 @@ export default function ProductsSection() {
                   {t('products.soon')}
                 </span>
               )}
-              <a href="#contato" className="product-card__cta">
-                {t('products.cta')} →
+              <a
+                href="#contato"
+                className="product-card__cta"
+                aria-label={`${t('products.cta')}: ${tr(product.title)}`}
+                onClick={goToSection}
+              >
+                {t('products.cta')} <span aria-hidden="true">→</span>
               </a>
             </footer>
           </SpotlightCard>

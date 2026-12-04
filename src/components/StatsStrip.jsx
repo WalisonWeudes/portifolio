@@ -10,18 +10,24 @@ export default function StatsStrip() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    let frame
+    const frames = new Set()
     const countUp = (el) => {
       const target = Number(el.dataset.count)
       const duration = 1400
       const start = performance.now()
+      let id
       const tick = (now) => {
+        frames.delete(id)
         const p = Math.min(1, (now - start) / duration)
         el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)))
-        if (p < 1) frame = requestAnimationFrame(tick)
+        if (p < 1) {
+          id = requestAnimationFrame(tick)
+          frames.add(id)
+        }
       }
       el.textContent = '0'
-      frame = requestAnimationFrame(tick)
+      id = requestAnimationFrame(tick)
+      frames.add(id)
     }
 
     const observer = new IntersectionObserver(
@@ -38,7 +44,8 @@ export default function StatsStrip() {
 
     return () => {
       observer.disconnect()
-      cancelAnimationFrame(frame)
+      frames.forEach(cancelAnimationFrame)
+      frames.clear()
     }
   }, [])
 

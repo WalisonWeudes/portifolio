@@ -2,14 +2,14 @@
   position: relative;
   z-index: 2;
   margin: 0;
-  font-family: Chetta, Impact, 'Arial Narrow', sans-serif;
+  font-family: var(--display);
   font-size: clamp(4.35rem, min(9.7vw, 18vh), 11.5rem);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.045em;
   text-transform: uppercase;
   transform-style: preserve-3d;
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.15s var(--ease);
   cursor: pointer;
   user-select: none;
 }
@@ -21,17 +21,17 @@
 }
 
 .line-1 .word {
-  color: #f5f5f2;
+  color: var(--text);
 }
 
 .line-2 {
   margin-left: clamp(1rem, 7vw, 9rem);
-  color: #e62429;
+  color: var(--red);
 }
 
 .line-3 {
   margin-left: clamp(0rem, 2vw, 3rem);
-  color: #f5f5f2;
+  color: var(--text);
 }
 /* respiro entre FULL-STACK e DEVELOPER (o line-height é bem fechado) */
 .hero h1 .line-3 {
@@ -43,7 +43,7 @@
   font-size: 0.72em;
   font-style: normal;
   font-weight: 400;
-  color: #3157ff;
+  color: var(--blue);
   margin-left: 0.2em;
 }
 

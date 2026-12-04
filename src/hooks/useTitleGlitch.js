@@ -21,6 +21,7 @@ const ACTIVE_CLASS = 'subtle-title-glitch-active'
 export function useTitleGlitch() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let current = null
     let timer

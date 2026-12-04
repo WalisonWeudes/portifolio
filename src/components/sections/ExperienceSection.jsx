@@ -45,7 +45,7 @@ export default function ExperienceSection() {
                 </ul>
               )}
             </div>
-            <i>↗</i>
+            <i aria-hidden="true">↗</i>
           </li>
         ))}
       </ol>

@@ -164,7 +164,8 @@
   transform-origin: bottom;
   transition: transform 0.35s var(--ease);
 }
-.text-link:hover::before {
+.text-link:hover::before,
+.text-link:focus-visible::before {
   transform: scaleY(1);
 }
 .text-link span,
@@ -173,7 +174,9 @@
   transition: transform 0.35s var(--ease);
 }
 .text-link:hover span,
-.figma-row:hover strong i {
+.text-link:focus-visible span,
+.figma-row:hover strong i,
+.figma-row:focus-visible strong i {
   transform: translate(3px, -3px);
 }
 .hero__portrait {
@@ -604,11 +607,16 @@
     color 0.35s,
     padding 0.35s var(--ease);
 }
-.figma-row:hover {
+.figma-row:hover,
+.figma-row:focus-visible {
   padding-right: 1rem;
   padding-left: 1rem;
   background: var(--bg);
   color: var(--text);
+}
+.figma-row:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
 }
 .figma-row > span {
   font-family: var(--display);
@@ -616,7 +624,7 @@
   color: var(--red);
 }
 .figma-row small {
-  font-size: 0.55rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -630,11 +638,11 @@
 }
 .figma-row p {
   margin: 0;
-  font-size: 0.8rem;
-  opacity: 0.7;
+  font-size: 0.85rem;
+  opacity: 0.78;
 }
 .figma-row strong {
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   letter-spacing: 0.14em;
 }
 .figma-row strong i {
@@ -700,7 +708,8 @@
   bottom: 1rem;
   padding: 0.35rem 0.6rem;
   background: var(--red);
-  font-size: 0.55rem;
+  color: #fff;
+  font-size: 0.65rem;
   letter-spacing: 0.14em;
 }
 .about__copy {
@@ -887,7 +896,11 @@
 .illustrations__header p {
   max-width: 24rem;
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.88);
+}
+.illustrations :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
 }
 .illustration-grid {
   display: grid;
@@ -916,7 +929,8 @@
     transform 0.7s var(--ease),
     filter 0.6s ease;
 }
-.illustration-item:hover img {
+.illustration-item:hover img,
+.illustration-item:focus-visible img {
   transform: scale(1.035);
   filter: grayscale(0);
 }
@@ -955,12 +969,19 @@
   position: absolute;
   top: 1.5rem;
   right: var(--gutter);
-  padding: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
   background: transparent;
   color: #fff;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   letter-spacing: 0.15em;
   cursor: pointer;
+  transition: background 0.25s ease;
+}
+.lightbox button:hover,
+.lightbox button:focus-visible {
+  background: var(--red);
 }
 .lightbox p {
   margin: 0.6rem;
@@ -1208,15 +1229,15 @@
   gap: 0.35rem;
 }
 .contact__fields label > span {
-  color: rgba(245, 245, 242, 0.55);
+  color: rgba(245, 245, 242, 0.68);
   font-family: var(--mono, monospace);
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   transition: color 0.3s ease;
 }
 .contact__fields label:focus-within > span {
-  color: var(--red);
+  color: var(--red-ink);
 }
 .contact__field--wide {
   grid-column: 1 / -1;
@@ -1231,6 +1252,7 @@
   outline: 0;
   background: transparent;
   color: var(--text);
+  caret-color: var(--red);
   font: inherit;
   font-size: clamp(1rem, 1.2vw, 1.15rem);
   resize: vertical;
@@ -1240,12 +1262,17 @@
 }
 .contact__fields input::placeholder,
 .contact__fields textarea::placeholder {
-  color: rgba(245, 245, 242, 0.3);
+  color: rgba(245, 245, 242, 0.56);
 }
 .contact__fields input:focus,
 .contact__fields textarea:focus {
   border-color: var(--red);
   background: linear-gradient(transparent 70%, rgba(230, 36, 41, 0.08));
+}
+.contact__fields input:focus-visible,
+.contact__fields textarea:focus-visible {
+  outline: 2px solid var(--red-ink);
+  outline-offset: 4px;
 }
 /* preenchimento automático do navegador: mantém o fundo escuro e o texto claro */
 .contact__fields input:-webkit-autofill,
@@ -1304,8 +1331,8 @@
   transform: translate(3px, -3px);
 }
 .contact__send:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
+  outline: none;
+  box-shadow: inset 0 0 0 2px #fff;
 }
 .contact__send:disabled {
   opacity: 0.6;
@@ -1351,16 +1378,21 @@
 }
 .contact footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-top: clamp(5rem, 10vw, 10rem);
   padding-top: 1rem;
   border-top: 1px solid rgba(8, 9, 13, 0.4);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.13em;
 }
 .contact footer a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.25rem;
 }
 .reveal {
   opacity: 0;

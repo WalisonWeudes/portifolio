@@ -34,3 +34,11 @@
   display: block;
   border: 0;
 }
+/* evita will-change permanente em repouso nas 18 camadas dos cards */
+.case__glare .glare-hover__band {
+  will-change: auto;
+}
+.case__preview:hover .glare-hover__band,
+.case__preview:focus-visible .glare-hover__band {
+  will-change: transform;
+}

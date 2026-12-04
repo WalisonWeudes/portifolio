@@ -11,7 +11,7 @@ const splitWords = (text) => {
   let i = 0
   return text.split(' ').map((word, w, all) => ({
     chars: [...(word + (w < all.length - 1 ? ' ' : ''))].map((c) => {
-      const ch = { c, i, wave: Math.sin(i * 1.7) } // padrão de onda por letra
+      const ch = { c, i }
       i += 1
       return ch
     }),
@@ -120,9 +120,9 @@ export default function KineticText({ text, entrance = true }) {
       <span className="kt__sr">{text}</span>
       <span className="kt__glyphs" aria-hidden="true">
         {words.map((word, w) => (
-          <span key={`${text}-${w}`} className="kt__word">
+          <span key={`${text}-${w}`} className="kt__word" style={{ '--wv': Math.sin(w * 1.7) }}>
             {word.chars.map((ch, c) => (
-              <span key={c} className="kt__char" style={{ '--i': ch.i, '--wv': ch.wave }}>
+              <span key={c} className="kt__char" style={{ '--i': ch.i }}>
                 {ch.c === ' ' ? ' ' : ch.c /* espaço comum some no fim do inline-block */}
               </span>
             ))}

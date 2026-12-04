@@ -245,6 +245,16 @@
   .lightbox {
     padding: 3rem 1rem;
   }
+  .lightbox__nav {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .lightbox__nav--prev {
+    left: 0.65rem;
+  }
+  .lightbox__nav--next {
+    right: 0.65rem;
+  }
 }
 @media (max-width: 430px) {
   .hero__meta--left {
@@ -306,7 +316,7 @@
     display: none;
   }
   .contact footer {
-    font-size: 0.48rem;
+    font-size: 0.65rem;
   }
 }
 @media (hover: none) {
@@ -323,22 +333,81 @@
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html:not(.is-ready) .topbar,
+  html:not(.is-ready) .dock,
+  html:not(.is-ready) .hero .eyebrow,
+  html:not(.is-ready) .hero__intro,
+  html:not(.is-ready) .hero__meta,
+  html:not(.is-ready) .scroll-cue,
+  html:not(.is-ready) .hero__portrait,
+  html:not(.is-ready) .spider-layer {
+    opacity: 1;
+    transform: none;
+  }
+  html:not(.is-ready) .hero h1.glitch-hero-title {
+    clip-path: none;
+  }
+  .topbar,
+  .dock,
+  .hero .eyebrow,
+  .hero__intro,
+  .hero__meta,
+  .scroll-cue,
+  .hero__portrait,
+  .hero h1.glitch-hero-title,
+  .pcard__media,
+  .pcard__info > * {
+    transition-delay: 0s !important;
   }
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
-  .reveal-image {
+  .reveal-image,
+  .pcard__media {
     clip-path: none;
+    transition: none;
   }
-  .availability i {
+  .pcard__info > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .availability i,
+  .glitch-hero-title.is-glitching .line-1 .word,
+  .glitch-hero-title.is-glitching .line-2,
+  .glitch-hero-title.is-glitching .line-3 .word {
     animation: none;
+  }
+  .hero__portrait-frame,
+  .hero__background,
+  .hero h1.glitch-hero-title {
+    transform: none !important;
+    translate: none !important;
+  }
+  .case__preview:hover img,
+  .case__preview:hover video,
+  .case__preview:focus-visible img,
+  .case__preview:focus-visible video,
+  .illustration-item:hover img,
+  .illustration-item:focus-visible img,
+  .experience-list li:hover h3,
+  .experience-list li:hover .experience-list__photo,
+  .stack__group li:hover,
+  .product-card li:hover,
+  .field__photo:hover,
+  .field__photo:focus-visible,
+  .contact__form:focus-within,
+  .contact__send:hover:not(:disabled),
+  .contact__send:focus-visible,
+  .contact__copy:hover .contact__copy-action,
+  .contact__copy:focus-visible .contact__copy-action,
+  .lightbox__nav:hover,
+  .lightbox__nav:focus-visible,
+  .to-top:hover svg,
+  .to-top:focus-visible svg {
+    transform: none;
   }
 }
 @media (max-width: 430px) {
@@ -435,6 +504,10 @@
 .case__preview:focus-visible::after {
   opacity: 0.65;
 }
+.case__preview:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+}
 .case__preview:hover .case__open,
 .case__preview:focus-visible .case__open {
   opacity: 1;
@@ -495,7 +568,7 @@
     letter-spacing: -0.035em;
   }
   .hero__intro {
-    width: calc(100vw - 2 * var(--gutter));
+    width: 100%;
     max-width: none;
     margin-right: 0;
   }

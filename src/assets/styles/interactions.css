@@ -23,7 +23,7 @@
 
 /* Link ativo da navegação */
 .topbar__links a.is-active {
-  color: var(--red);
+  color: var(--red-ink);
 }
 .topbar__links a.is-active::after {
   transform: scaleX(1);
@@ -68,7 +68,6 @@
 /* Tilt dos cards de projeto + magnético nos links */
 .case__visual {
   transition: transform 0.5s var(--ease);
-  will-change: transform;
 }
 .text-link {
   transition: transform 0.4s var(--ease);
@@ -91,9 +90,9 @@
   width: 3rem;
   height: 3rem;
   margin-top: -1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background: transparent;
+  background: rgba(8, 9, 13, 0.72);
   color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
@@ -101,9 +100,14 @@
     background 0.3s,
     transform 0.3s var(--ease);
 }
-.lightbox__nav:hover {
+.lightbox__nav:hover,
+.lightbox__nav:focus-visible {
   background: var(--red);
   transform: scale(1.08);
+}
+.lightbox__nav:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #fff;
 }
 .lightbox__nav--prev {
   left: var(--gutter);
@@ -220,11 +224,13 @@ html:not(.is-ready) .spider-layer {
   border-radius: 999px;
 }
 .lang-switch button {
-  padding: 0.28rem 0.6rem;
+  min-width: 2.1rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
   border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   cursor: pointer;
@@ -232,9 +238,23 @@ html:not(.is-ready) .spider-layer {
     background 0.3s ease,
     color 0.3s ease;
 }
+.lang-switch button:hover,
+.lang-switch button:focus-visible {
+  color: var(--text);
+}
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
 .lang-switch button.is-active {
   background: var(--red);
   color: #fff;
+}
+@media (max-width: 900px) {
+  .lang-switch button {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
 }
 
 /* Cursor preso na teia: o cursor real some e o da teia é desenhado no canvas */
@@ -282,7 +302,7 @@ html.is-trapped .cursor-ring {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -304,7 +324,8 @@ html.is-trapped .cursor-ring {
 .text-link--ghost {
   color: var(--muted);
 }
-.text-link--ghost:hover {
+.text-link--ghost:hover,
+.text-link--ghost:focus-visible {
   color: var(--text);
 }
 @media (max-width: 760px) {

@@ -22,16 +22,19 @@ export default function FigmaSection() {
     const target = { x: 0, y: 0 }
     const pos = { x: 0, y: 0, tilt: 0 }
 
+    // só anima enquanto o cartão está aberto e ainda se movendo (antes rodava
+    // 60×/s o tempo todo, mesmo com o cartão escondido)
     const loop = () => {
-      if (!running) return
+      frame = null
+      if (!running || !card.current) return
       const dx = target.x - pos.x
+      const dy = target.y - pos.y
       pos.x += dx * 0.16
-      pos.y += (target.y - pos.y) * 0.16
-      pos.tilt += (Math.max(-8, Math.min(8, dx * 0.06)) - pos.tilt) * 0.12
-      if (card.current) {
-        card.current.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) rotate(${pos.tilt.toFixed(2)}deg)`
-      }
-      frame = requestAnimationFrame(loop)
+      pos.y += dy * 0.16
+      const tiltTarget = Math.max(-8, Math.min(8, dx * 0.06))
+      pos.tilt += (tiltTarget - pos.tilt) * 0.12
+      card.current.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) rotate(${pos.tilt.toFixed(2)}deg)`
+      if (Math.abs(dx) + Math.abs(dy) + Math.abs(tiltTarget - pos.tilt) > 0.3) frame = requestAnimationFrame(loop)
     }
 
     const onMove = (event) => {
@@ -40,11 +43,15 @@ export default function FigmaSection() {
       if (hoverRef.current === null) {
         pos.x = target.x
         pos.y = target.y
+        pos.tilt = 0
+        // escondido: só deixa o cartão no lugar para quando aparecer
+        if (card.current) card.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`
+        return
       }
+      if (!frame) frame = requestAnimationFrame(loop)
     }
 
     window.addEventListener('mousemove', onMove, { passive: true })
-    frame = requestAnimationFrame(loop)
     return () => {
       running = false
       cancelAnimationFrame(frame)
@@ -81,7 +88,7 @@ export default function FigmaSection() {
             </div>
             <p>{tr(project.description)}</p>
             <strong>
-              {t('figma.download')} <i>↗</i>
+              {t('figma.download')} <i aria-hidden="true">↗</i>
             </strong>
             {/* no toque (mobile) o esquema aparece dentro da linha */}
             <span className="figma-row__wire" aria-hidden="true">

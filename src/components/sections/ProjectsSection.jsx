@@ -1,40 +1,113 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import KineticText from '../KineticText'
 import GlareHover from '../reactbits/GlareHover/GlareHover'
 import { projects } from '../../data/content'
 import { useI18n } from '../../i18n'
-import { useScrollFrame } from '../../hooks/useScrollProgress'
 import './ProjectsSection.css'
+
+const FOCUSABLE = 'button:not([disabled]), [href], video[controls], [tabindex]:not([tabindex="-1"])'
 
 // Cada prévia tem uma versão de 800 px (celular) ao lado da de 1440 px.
 const PREVIEW_SIZES = '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw'
 const previewSrcSet = (src) => `${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1440w`
 
+// Prévia em vídeo que só baixa e toca enquanto está na tela
+// (antes os vídeos começavam a baixar e decodificar no carregamento do site).
+function LoopVideo({ src, poster, label }) {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!('IntersectionObserver' in window)) {
+      setNear(true)
+      return
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true)
+          if (!reduce && video.src) video.play?.().catch(() => {})
+        } else {
+          video.pause?.()
+        }
+      },
+      { rootMargin: '200px 0px' },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <video
+      ref={ref}
+      src={near ? src : undefined}
+      poster={poster}
+      width="1440"
+      height="900"
+      autoPlay={near && !window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+      muted
+      loop
+      playsInline
+      preload="none"
+      disablePictureInPicture
+      controlsList="nodownload"
+      onContextMenu={(e) => e.preventDefault()}
+      aria-label={label}
+    />
+  )
+}
+
 export default function ProjectsSection() {
   const { t, tr } = useI18n()
   const grid = useRef(null)
+  const playerDialog = useRef(null)
+  const playerClose = useRef(null)
+  const opener = useRef(null)
   // Vídeo aberto no player do site (projetos de motion), sem link direto para o arquivo.
   const [playing, setPlaying] = useState(null)
 
+  const openPlayer = (project) => {
+    opener.current = document.activeElement
+    setPlaying(project)
+  }
+  const closePlayer = useCallback(() => {
+    setPlaying(null)
+    opener.current?.focus?.()
+  }, [])
+
   useEffect(() => {
     if (!playing) return
-    const onKey = (e) => e.key === 'Escape' && setPlaying(null)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [playing])
-
-  // Projetos com vídeo abrem o player; os outros abrem o link normalmente.
-  const linkProps = (project) =>
-    project.player
-      ? {
-          href: '#projetos',
-          onClick: (e) => {
-            e.preventDefault()
-            setPlaying(project)
-          },
+    playerClose.current?.focus()
+    const prevOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        closePlayer()
+        return
+      }
+      if (e.key === 'Tab' && playerDialog.current) {
+        const list = [...playerDialog.current.querySelectorAll(FOCUSABLE)]
+        if (!list.length) return
+        const first = list[0]
+        const last = list[list.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
         }
-      : { href: project.url, target: '_blank', rel: 'noreferrer' }
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.documentElement.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [playing, closePlayer])
 
   // Cada cartão aparece (imagem + texto) quando entra na tela.
   useEffect(() => {
@@ -87,55 +160,91 @@ export default function ProjectsSection() {
             </div>
 
             <div className="pcard__media">
-              <a
-                className="case__preview"
-                {...linkProps(project)}
-                aria-label={`${t('projects.openAria')} ${tr(project.title)}`}
-              >
-                <GlareHover
-                  className="case__glare"
-                  width="100%"
-                  height="100%"
-                  borderRadius="0"
-                  glareColor="#ffffff"
-                  glareOpacity={0.28}
-                  glareSize={60}
-                  transitionDuration={900}
+              {project.player ? (
+                <button
+                  type="button"
+                  className="case__preview"
+                  aria-haspopup="dialog"
+                  aria-label={`${t('projects.openAria')} ${tr(project.title)}`}
+                  onClick={() => openPlayer(project)}
                 >
-                  {project.video ? (
-                    // Projetos de motion: prévia em vídeo curto, mudo e em loop.
-                    <video
-                      src={project.video}
-                      poster={project.preview}
-                      width="1440"
-                      height="900"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      disablePictureInPicture
-                      controlsList="nodownload"
-                      onContextMenu={(e) => e.preventDefault()}
-                      aria-label={`${t('projects.previewAlt')} ${tr(project.title)}`}
-                    />
-                  ) : (
-                    <img
-                      src={project.preview}
-                      srcSet={previewSrcSet(project.preview)}
-                      sizes={PREVIEW_SIZES}
-                      width="1440"
-                      height="900"
-                      alt={`${t('projects.previewAlt')} ${tr(project.title)}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                </GlareHover>
-                <span className="case__open">
-                  {t('projects.open')} <i>↗</i>
-                </span>
-              </a>
+                  <GlareHover
+                    className="case__glare"
+                    width="100%"
+                    height="100%"
+                    borderRadius="0"
+                    glareColor="#ffffff"
+                    glareOpacity={0.28}
+                    glareSize={60}
+                    transitionDuration={900}
+                  >
+                    {project.video ? (
+                      // Projetos de motion: prévia em vídeo curto, mudo e em loop.
+                      <LoopVideo
+                        src={project.video}
+                        poster={project.preview}
+                        label={`${t('projects.previewAlt')} ${tr(project.title)}`}
+                      />
+                    ) : (
+                      <img
+                        src={project.preview}
+                        srcSet={previewSrcSet(project.preview)}
+                        sizes={PREVIEW_SIZES}
+                        width="1440"
+                        height="900"
+                        alt={`${t('projects.previewAlt')} ${tr(project.title)}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </GlareHover>
+                  <span className="case__open">
+                    {t('projects.open')} <i aria-hidden="true">↗</i>
+                  </span>
+                </button>
+              ) : (
+                <a
+                  className="case__preview"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t('projects.openAria')} ${tr(project.title)} (${t('products.newTab')})`}
+                >
+                  <GlareHover
+                    className="case__glare"
+                    width="100%"
+                    height="100%"
+                    borderRadius="0"
+                    glareColor="#ffffff"
+                    glareOpacity={0.28}
+                    glareSize={60}
+                    transitionDuration={900}
+                  >
+                    {project.video ? (
+                      // Projetos de motion: prévia em vídeo curto, mudo e em loop.
+                      <LoopVideo
+                        src={project.video}
+                        poster={project.preview}
+                        label={`${t('projects.previewAlt')} ${tr(project.title)}`}
+                      />
+                    ) : (
+                      <img
+                        src={project.preview}
+                        srcSet={previewSrcSet(project.preview)}
+                        sizes={PREVIEW_SIZES}
+                        width="1440"
+                        height="900"
+                        alt={`${t('projects.previewAlt')} ${tr(project.title)}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </GlareHover>
+                  <span className="case__open">
+                    {t('projects.open')} <i aria-hidden="true">↗</i>
+                  </span>
+                </a>
+              )}
             </div>
 
             <div className="pcard__info">
@@ -150,9 +259,27 @@ export default function ProjectsSection() {
                   <li key={i}>{tr(tag)}</li>
                 ))}
               </ul>
-              <a className="text-link" {...linkProps(project)}>
-                {t('projects.open')} <span>↗</span>
-              </a>
+              {project.player ? (
+                <button
+                  type="button"
+                  className="text-link"
+                  aria-haspopup="dialog"
+                  aria-label={`${t('projects.openAria')} ${tr(project.title)}`}
+                  onClick={() => openPlayer(project)}
+                >
+                  {t('projects.open')} <span aria-hidden="true">↗</span>
+                </button>
+              ) : (
+                <a
+                  className="text-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t('projects.openAria')} ${tr(project.title)} (${t('products.newTab')})`}
+                >
+                  {t('projects.open')} <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -160,14 +287,22 @@ export default function ProjectsSection() {
 
       {playing && createPortal(
         <div
+          ref={playerDialog}
           className="vplayer"
           role="dialog"
           aria-modal="true"
           aria-label={tr(playing.title)}
-          onClick={() => setPlaying(null)}
+          data-lenis-prevent
+          onClick={closePlayer}
         >
-          <button className="vplayer__close" type="button" aria-label="Fechar" onClick={() => setPlaying(null)}>
-            ×
+          <button
+            ref={playerClose}
+            className="vplayer__close"
+            type="button"
+            aria-label={t('vplayer.closeAria')}
+            onClick={closePlayer}
+          >
+            <span aria-hidden="true">×</span>
           </button>
           <video
             src={playing.player}

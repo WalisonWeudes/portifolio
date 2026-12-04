@@ -3,7 +3,7 @@ import { RESUME_URL, dockItems, topbarLinks } from '../data/content'
 import { LOCALES, setLocale, useI18n } from '../i18n'
 import { goToSection } from '../utils/goToSection'
 import { scrollToTarget, startSmoothScroll } from '../utils/smoothScroll'
-import { sceneTop } from '../hooks/useScrollScenes'
+import { sceneTops } from '../hooks/useScrollScenes'
 
 const formatClock = () =>
   new Intl.DateTimeFormat('pt-BR', {
@@ -48,9 +48,10 @@ export default function SiteHeader() {
       if (document.documentElement.classList.contains('has-scenes')) {
         const line = y + window.innerHeight * 0.5
         let current = ''
+        const tops = sceneTops()
         for (const section of sections) {
-          const top = sceneTop(section)
-          if (top !== null && top <= line) current = `#${section.id}`
+          const top = tops.get(section)
+          if (top !== undefined && top <= line) current = `#${section.id}`
         }
         if (current) setActive(current)
       }
@@ -94,6 +95,9 @@ export default function SiteHeader() {
 
   return (
     <>
+      <a className="skip-link" href="#conteudo">
+        {t('skip.content')}
+      </a>
       <div ref={progressRef} className="scroll-progress" aria-hidden="true"></div>
 
       <header className={`topbar${isScrolled ? ' is-scrolled' : ''}`}>
@@ -104,13 +108,19 @@ export default function SiteHeader() {
         <div className="topbar__right">
           <nav className="topbar__links" aria-label={t('nav.main')}>
             {topbarLinks.map((link) => (
-              <a key={link.href} href={link.href} className={linkClass(link, active)} onClick={goToSection}>
+              <a
+                key={link.href}
+                href={link.href}
+                className={linkClass(link, active)}
+                aria-current={active === link.href ? 'location' : undefined}
+                onClick={goToSection}
+              >
                 {t(link.key)}
               </a>
             ))}
           </nav>
           <a className="topbar__cv" href={RESUME_URL} download="Curriculo Walison Weudes.pdf">
-            <span className="topbar__cv-long">{t('resume.download')}</span><span className="topbar__cv-short">{t('resume.short')}</span> ↓
+            <span className="topbar__cv-long">{t('resume.download')}</span><span className="topbar__cv-short">{t('resume.short')}</span> <span aria-hidden="true">↓</span>
           </a>
           <div className="lang-switch" role="group" aria-label={t('lang.switch')}>
             {LOCALES.map((code) => (
@@ -132,6 +142,7 @@ export default function SiteHeader() {
         className={`to-top${showTop ? ' is-visible' : ''}`}
         href="#inicio"
         aria-label={t('nav.top')}
+        aria-hidden={!showTop || undefined}
         tabIndex={showTop ? 0 : -1}
         onClick={toTop}
       >
@@ -144,10 +155,10 @@ export default function SiteHeader() {
             key={item.href}
             href={item.href}
             className={linkClass(item, active)}
-            aria-current={active === item.href ? 'true' : undefined}
+            aria-current={active === item.href ? 'location' : undefined}
             onClick={goToSection}
           >
-            <b>{item.number}</b>{t(item.key)}
+            <b aria-hidden="true">{item.number}</b>{t(item.key)}
           </a>
         ))}
       </nav>

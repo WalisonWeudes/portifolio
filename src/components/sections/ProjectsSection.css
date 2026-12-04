@@ -20,7 +20,7 @@
   margin-bottom: 0.9rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -47,6 +47,13 @@
 }
 .pcard.is-in .pcard__media {
   clip-path: inset(0 0 0 0);
+}
+.pcard__media .case__preview {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
 }
 .pcard__media .case__preview img,
 .pcard__media .case__preview video {
@@ -84,7 +91,7 @@
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.58rem;
+  font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -111,7 +118,7 @@
   list-style: none;
 }
 .pcard__info li {
-  font-size: 0.6rem;
+  font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -169,10 +176,21 @@
   position: absolute;
   top: 1.2rem;
   right: 1.6rem;
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem;
   border: 0;
-  background: none;
+  background: rgba(8, 9, 13, 0.72);
   color: #fff;
-  font-size: 2.6rem;
+  font-size: 2rem;
   line-height: 1;
   cursor: pointer;
+  transition: background 0.25s ease;
+}
+.vplayer__close:hover,
+.vplayer__close:focus-visible {
+  background: var(--red);
+  color: #fff;
 }

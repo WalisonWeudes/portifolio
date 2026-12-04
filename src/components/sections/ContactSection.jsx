@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import KineticText from '../KineticText'
 import { EMAIL, PHONE, RESUME_URL, socials } from '../../data/content'
 import { useI18n } from '../../i18n'
+import { scrollToTarget } from '../../utils/smoothScroll'
 
 const currentYear = new Date().getFullYear()
 
@@ -38,7 +39,10 @@ export default function ContactSection() {
 
   const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
-  const update = (field) => (event) => setForm((f) => ({ ...f, [field]: event.target.value }))
+  const update = (field) => (event) => {
+    setForm((f) => ({ ...f, [field]: event.target.value }))
+    if (status === 'sent' || status === 'error') setStatus('idle')
+  }
 
   const sendMessage = async (event) => {
     event.preventDefault()
@@ -93,7 +97,7 @@ export default function ContactSection() {
           <KineticText text={t('contact.title2')} />
         </em>
         <br />
-        <KineticText text={t('contact.title3')} /> <span className="contact__arrow">↗</span>
+        <KineticText text={t('contact.title3')} /> <span className="contact__arrow" aria-hidden="true">↗</span>
       </h2>
       <div className="contact__bottom reveal">
         {/* esquerda: currículo/redes e, embaixo, o e-mail para copiar */}
@@ -107,14 +111,14 @@ export default function ContactSection() {
             </li>
             {socials.map((social) => (
               <li key={social.name}>
-                <a href={social.href} target="_blank" rel="noreferrer">
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
                   <span>{social.name}</span>
                   <i aria-hidden="true">↗</i>
                 </a>
               </li>
             ))}
             <li>
-              <a href={PHONE.href} target="_blank" rel="noreferrer">
+              <a href={PHONE.href} target="_blank" rel="noopener noreferrer">
                 <span>WhatsApp</span>
                 <i aria-hidden="true">↗</i>
               </a>
@@ -135,7 +139,7 @@ export default function ContactSection() {
         </div>
 
         {/* direita: formulário de mensagem */}
-        <form className="contact__form" onSubmit={sendMessage}>
+        <form className="contact__form" onSubmit={sendMessage} aria-busy={status === 'sending'}>
           <div className="contact__form-head">
             <p className="contact__form-title">{t('contact.formTitle')}</p>
             <h3>{t('contact.formHeading')}</h3>
@@ -200,7 +204,11 @@ export default function ContactSection() {
             <button className="contact__send" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? t('contact.sending') : t('contact.send')} <i aria-hidden="true">↗</i>
             </button>
-            <p className={`contact__status contact__status--${status}`} role="status" aria-live="polite">
+            <p
+              className={`contact__status contact__status--${status}`}
+              role={status === 'error' ? 'alert' : 'status'}
+              aria-live={status === 'error' ? 'assertive' : 'polite'}
+            >
               {status === 'sent' && t('contact.sent')}
               {status === 'error' && t('contact.error')}
             </p>
@@ -210,7 +218,15 @@ export default function ContactSection() {
       </div>
       <footer>
         <span>© {currentYear} WALISON WEUDES</span>
-        <a href="#inicio">{t('footer.top')}</a>
+        <a
+          href="#inicio"
+          onClick={(event) => {
+            event.preventDefault()
+            scrollToTarget(0)
+          }}
+        >
+          {t('footer.top')}
+        </a>
         <span>DESIGN + CODE</span>
       </footer>
     </section>

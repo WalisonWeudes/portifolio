@@ -70,7 +70,23 @@ export default function HeroPortrait({
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016)
       last = now
 
-      level += (target - level) * (reduce ? 1 : 1 - Math.exp(-dt * (target ? 3 : 4.2)))
+      if (reduce) {
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.clearRect(0, 0, width, height)
+        if (target === 1) {
+          drawCover(img)
+          if (isStandIn) {
+            ctx.globalCompositeOperation = 'source-atop'
+            ctx.fillStyle = 'rgba(230, 36, 41, 0.55)'
+            ctx.fillRect(0, 0, width, height)
+          }
+        }
+        level = target
+        raf = null
+        return
+      }
+
+      level += (target - level) * (1 - Math.exp(-dt * (target ? 3 : 4.2)))
       if (target === 0 && level < 0.003) {
         level = 0
         ctx.clearRect(0, 0, width, height)

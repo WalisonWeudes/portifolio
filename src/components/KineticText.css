@@ -18,16 +18,20 @@
 .kt__char {
   --p: 0;
   --in: 0;
-  /* velocidade do scroll: só vale depois da entrada (senão cada frame de scroll reinicia a transição) */
-  --sv: 0;
   display: inline-block;
   transform-origin: 50% 100%;
   transform:
-    translateY(calc(var(--in) * 110% + var(--sv) * var(--wv) * 0.12em - var(--p) * 0.07em))
-    skewX(calc(var(--sv) * -7deg))
+    translateY(calc(var(--in) * 110% - var(--p) * 0.07em))
     scaleY(calc(1 + var(--p) * 0.22));
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+}
+/* A inclinação pela velocidade do scroll fica na PALAVRA (poucos elementos),
+   não em cada letra: mexer em centenas de letras a cada quadro travava a rolagem.
+   Sem transição: o --kv já chega suavizado por uma mola (useScrollVelocity). */
+.kt--live .kt__word {
+  --sv: var(--kv, 0);
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--sv) * var(--wv, 0) * 0.12em)) skewX(calc(var(--sv) * -7deg));
 }
 
 /* antes de entrar: letras escondidas abaixo da linha, levemente giradas */
@@ -40,6 +44,7 @@
 .kt--in .kt__char {
   --in: 0;
   rotate: 0deg;
+  will-change: transform; /* camada só durante a entrada */
   transition:
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     rotate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -48,12 +53,10 @@
 .kt--live .kt__word {
   clip-path: none;
 }
-.kt--live .kt__char {
-  --sv: var(--kv, 0);
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .kt__char {
+  .kt__char,
+  .kt__word {
     transform: none !important;
     rotate: none !important;
     transition: none !important;

@@ -24,7 +24,7 @@ export default function HeroSection() {
         <div className="hero__meta hero__meta--right">
           <span>{currentYear}</span>
           <span className="availability">
-            <i></i>{' '}
+            <i aria-hidden="true"></i>{' '}
             <ShinyText text={t('hero.available')} color="#f5f5f2" shineColor="#e62429" speed={3} delay={1.5} shineWidth={30} />
           </span>
         </div>
@@ -43,10 +43,10 @@ export default function HeroSection() {
                   {t('hero.products')} <span aria-hidden="true">→</span>
                 </a>
                 <a className="text-link" href="#projetos" onClick={goToSection}>
-                  {t('hero.cta')} <span>↗</span>
+                  {t('hero.cta')} <span aria-hidden="true">↗</span>
                 </a>
                 <a className="text-link text-link--ghost" href={RESUME_URL} download="Curriculo Walison Weudes.pdf">
-                  {t('resume.download')} <span>↓</span>
+                  {t('resume.download')} <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -60,12 +60,12 @@ export default function HeroSection() {
                 alt={t('hero.portraitAlt')}
               />
             </div>
-            <span className="portrait-mark">+</span>
+            <span className="portrait-mark" aria-hidden="true">+</span>
             <span className="portrait-caption">FULL STACK / UI DESIGN</span>
           </div>
         </div>
         <a className="scroll-cue" href="#produtos" onClick={goToSection}>
-          {t('hero.scroll')} <span>↓</span>
+          {t('hero.scroll')} <span aria-hidden="true">↓</span>
         </a>
       </section>
     </>

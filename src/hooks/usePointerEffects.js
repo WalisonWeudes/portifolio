@@ -22,6 +22,11 @@ export function usePointerEffects() {
     let tilt = null
     let lastEvent = null
 
+    const hero = document.querySelector('.hero')
+    let heroVisible = true
+    const heroObserver = new IntersectionObserver(([entry]) => (heroVisible = entry.isIntersecting))
+    if (hero) heroObserver.observe(hero)
+
     const ring = document.createElement('div')
     ring.className = 'cursor-ring'
     ring.setAttribute('aria-hidden', 'true')
@@ -37,10 +42,12 @@ export function usePointerEffects() {
       const { clientX: x, clientY: y, target } = lastEvent
       pos = { x, y }
 
-      // Parallax do hero
-      const root = document.documentElement.style
-      root.setProperty('--mx', (x / window.innerWidth - 0.5).toFixed(3))
-      root.setProperty('--my', (y / window.innerHeight - 0.5).toFixed(3))
+      // Parallax do hero: variáveis só no próprio hero (no <html> recalculava o
+      // estilo da página inteira a cada movimento) e só com ele na tela
+      if (hero && heroVisible) {
+        hero.style.setProperty('--mx', (x / window.innerWidth - 0.5).toFixed(2))
+        hero.style.setProperty('--my', (y / window.innerHeight - 0.5).toFixed(2))
+      }
 
       ring.classList.toggle('is-hover', !!target.closest?.(HOVER_SELECTOR))
 
@@ -71,11 +78,17 @@ export function usePointerEffects() {
       }
     }
 
+    // o anel segue o cursor e o loop dorme quando ele alcança (sem rAF eterno)
     const loop = () => {
-      ringPos.x += (pos.x - ringPos.x) * 0.2
-      ringPos.y += (pos.y - ringPos.y) * 0.2
+      const dx = pos.x - ringPos.x
+      const dy = pos.y - ringPos.y
+      ringPos.x += dx * 0.2
+      ringPos.y += dy * 0.2
       ring.style.transform = `translate3d(${ringPos.x.toFixed(1)}px, ${ringPos.y.toFixed(1)}px, 0)`
-      loopFrame = requestAnimationFrame(loop)
+      loopFrame = Math.abs(dx) + Math.abs(dy) > 0.3 ? requestAnimationFrame(loop) : null
+    }
+    const wakeRing = () => {
+      if (!loopFrame) loopFrame = requestAnimationFrame(loop)
     }
 
     const onMove = (event) => {
@@ -85,6 +98,7 @@ export function usePointerEffects() {
         ring.classList.add('is-visible')
       }
       if (!frame) frame = requestAnimationFrame(paint)
+      wakeRing()
     }
     const onLeave = () => ring.classList.remove('is-visible')
     const onDown = () => ring.classList.add('is-down')
@@ -94,11 +108,11 @@ export function usePointerEffects() {
     document.addEventListener('mouseleave', onLeave)
     document.addEventListener('mousedown', onDown)
     document.addEventListener('mouseup', onUp)
-    loopFrame = requestAnimationFrame(loop)
 
     return () => {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(loopFrame)
+      heroObserver.disconnect()
       document.removeEventListener('mousemove', onMove)
       document.removeEventListener('mouseleave', onLeave)
       document.removeEventListener('mousedown', onDown)

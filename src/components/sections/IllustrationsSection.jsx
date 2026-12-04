@@ -7,6 +7,7 @@ import { useI18n } from '../../i18n'
 export default function IllustrationsSection() {
   const { t, tr } = useI18n()
   const [index, setIndex] = useState(-1) // -1 = lightbox fechado
+  const dialog = useRef(null)
   const closeButton = useRef(null)
   const opener = useRef(null)
 
@@ -31,16 +32,34 @@ export default function IllustrationsSection() {
     if (isOpen) closeButton.current?.focus()
   }, [isOpen])
 
-  // teclado: só escuta enquanto o lightbox está aberto
+  // teclado e bloqueio de rolagem enquanto o lightbox está aberto
   useEffect(() => {
     if (!isOpen) return
+    const prevOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
     const onKeydown = (event) => {
       if (event.key === 'Escape') close()
       else if (event.key === 'ArrowRight') step(1)
       else if (event.key === 'ArrowLeft') step(-1)
+      else if (event.key === 'Tab' && dialog.current) {
+        const list = [...dialog.current.querySelectorAll('button:not([disabled])')]
+        if (!list.length) return
+        const first = list[0]
+        const last = list[list.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     }
     window.addEventListener('keydown', onKeydown)
-    return () => window.removeEventListener('keydown', onKeydown)
+    return () => {
+      document.documentElement.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeydown)
+    }
   }, [isOpen, close, step])
 
   return (
@@ -63,6 +82,7 @@ export default function IllustrationsSection() {
               key={illustration.image}
               type="button"
               className="illustration-item"
+              aria-haspopup="dialog"
               onClick={() => open(i)}
             >
               <img
@@ -75,7 +95,7 @@ export default function IllustrationsSection() {
                 }}
               />
               <span>
-                {tr(illustration.title)} <i>↗</i>
+                {tr(illustration.title)} <i aria-hidden="true">↗</i>
               </span>
             </button>
           ))}
@@ -85,10 +105,12 @@ export default function IllustrationsSection() {
       {selected &&
         createPortal(
           <div
+            ref={dialog}
             className="lightbox"
             role="dialog"
             aria-modal="true"
             aria-label={tr(selected.title)}
+            data-lenis-prevent
             onClick={(event) => {
               if (event.target === event.currentTarget) close()
             }}
