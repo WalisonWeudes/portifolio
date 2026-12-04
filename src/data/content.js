@@ -356,12 +356,12 @@ export const skillGroups = [
 
 export const activities = [
   {
-    year: L('SET 2026—ATUAL', 'SEP 2026—NOW'),
+    year: L('AGO—NOV 2026', 'AUG—NOV 2026'),
     title: L('ISESMT'),
     role: L('Desenvolvedor Full Stack', 'Full Stack Developer'),
     description: L(
-      'Front e back em quatro produtos de saúde e segurança do trabalho: Gerencia SST, Avalia NR17, Avalia NR01 e a Plataforma de Treinamentos. Transformo normas e métodos de SST (RULA, REBA, NIOSH, COPSOQ, PGR, PCMSO) em funcionalidades, gero relatórios em PDF no padrão ABNT, cuido do módulo financeiro, audito a segurança e o isolamento entre clientes, escrevo testes automatizados e lidero módulos: especifico, divido épicos e integro PRs. Também criei um protótipo de visão computacional com MediaPipe que mede ângulos posturais, levado ao Avalia NR17.',
-      'Front and back end across four occupational health and safety products: Gerencia SST, Avalia NR17, Avalia NR01 and the Training Platform. I turn safety standards and methods (RULA, REBA, NIOSH, COPSOQ, PGR, PCMSO) into features, build ABNT-standard PDF reports, handle the finance module, audit security and tenant isolation, write automated tests and lead modules: specs, epic breakdown and PR integration. I also built a MediaPipe computer-vision prototype that measures posture angles, shipped to Avalia NR17.',
+      'Front e back em quatro produtos de saúde e segurança do trabalho: Gerencia SST, Avalia NR17, Avalia NR01 e a Plataforma de Treinamentos. Transformei normas e métodos de SST (RULA, REBA, NIOSH, COPSOQ, PGR, PCMSO) em funcionalidades, gerei relatórios em PDF no padrão ABNT, cuidei do módulo financeiro, auditei a segurança e o isolamento entre clientes, escrevi testes automatizados e liderei módulos: especificação, divisão de épicos e integração de PRs. Também criei um protótipo de visão computacional com MediaPipe que mede ângulos posturais, levado ao Avalia NR17.',
+      'Front and back end across four occupational health and safety products: Gerencia SST, Avalia NR17, Avalia NR01 and the Training Platform. I turned safety standards and methods (RULA, REBA, NIOSH, COPSOQ, PGR, PCMSO) into features, built ABNT-standard PDF reports, handled the finance module, audited security and tenant isolation, wrote automated tests and led modules: specs, epic breakdown and PR integration. I also built a MediaPipe computer-vision prototype that measures posture angles, shipped to Avalia NR17.',
     ),
     tags: ['Next.js', 'React', 'TypeScript', 'Node', 'Django', 'Prisma', 'Drizzle', 'MySQL'],
     photo: '/imagens/isesmt.webp',
