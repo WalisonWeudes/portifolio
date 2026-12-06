@@ -160,7 +160,7 @@ export const dockItems = [
   { number: '02', key: 'nav.work', href: '#projetos' },
   { number: '03', key: 'nav.about', href: '#sobre' },
   { number: '04', key: 'nav.experienceShort', href: '#experiencia' },
-  { number: '05', key: 'nav.contact', href: '#contato' },
+  { number: '05', key: 'nav.contact', href: '#contato', cta: true },
 ]
 
 export const socials = [
