@@ -103,6 +103,16 @@ export const products = [
     href: '/exemplos/portfolio-designer/index.html',
   },
   {
+    tag: L('Música', 'Music'),
+    title: L('Site de artista', 'Artist website'),
+    description: L(
+      'Conceito de site para o cantor Sotam: lançamento, turnê e discografia com animações fluidas.',
+      'Website concept for the singer Sotam: release, tour and discography with smooth animations.',
+    ),
+    items: [L('Player de faixas', 'Track player'), L('Linha do tempo com rolagem lateral', 'Side-scrolling timeline'), L('Agenda e contratação', 'Tour dates and booking')],
+    href: '/exemplos/sotam/index.html',
+  },
+  {
     tag: L('Pessoal', 'Personal'),
     title: L('Portfólio', 'Portfolio'),
     description: L(

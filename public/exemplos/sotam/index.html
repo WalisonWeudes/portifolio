@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sotam — Fiquei o Tempo que Precisei</title>
+  <meta name="description" content="Site conceitual de Sotam (Thomaz Matos). Ouça o novo EP Fiquei o Tempo que Precisei, confira a trajetória, discografia e datas da turnê Bloco dos Apaixonados.">
+  <meta name="theme-color" content="#F4AE52">
+  <link rel="icon" type="image/png" href="/imagens/favicon-64.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Sotam — Fiquei o Tempo que Precisei">
+  <meta property="og:description" content="Novo EP Fiquei o Tempo que Precisei e turnê Bloco dos Apaixonados. KZN Records.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1721701233113-85e8e91eb79b?auto=format&fit=crop&w=1200&q=75">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700..900,0..100,0..1;1,9..144,700..900,0..100,0..1&family=Montserrat:wght@800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Sotam",
+    "alternateName": "Thomaz Matos",
+    "genre": ["Rap", "Hip Hop", "Trap", "R&B"],
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "São Paulo, SP, Brasil"
+    },
+    "sameAs": [
+      "https://www.youtube.com/@Sotam",
+      "https://www.instagram.com/afrosotam"
+    ],
+    "album": {
+      "@type": "MusicAlbum",
+      "name": "Fiquei o Tempo que Precisei",
+      "albumReleaseType": "http://schema.org/EPRelease",
+      "datePublished": "2026-09-10",
+      "numTracks": 5,
+      "recordLabel": "KZN Records"
+    },
+    "event": [
+      {
+        "@type": "MusicEvent",
+        "name": "Sotam — Turnê Bloco dos Apaixonados (São Paulo)",
+        "startDate": "2026-12-12",
+        "location": {
+          "@type": "Place",
+          "name": "Casa de show a confirmar",
+          "address": "São Paulo, SP, Brasil"
+        }
+      },
+      {
+        "@type": "MusicEvent",
+        "name": "Sotam — Turnê Bloco dos Apaixonados (Rio de Janeiro)",
+        "startDate": "2026-12-19",
+        "location": {
+          "@type": "Place",
+          "name": "Casa de show a confirmar",
+          "address": "Rio de Janeiro, RJ, Brasil"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Libraries (CDN, defer) -->
+  <script>/* recarregar sempre volta ao topo para a entrada rodar (âncoras como #contato seguem valendo) */if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="vitrola.js"></script>
+  <script defer src="tv.js"></script>
+  <script defer src="efeitos.js"></script>
+  <script defer src="trajetoria.js"></script>
+  <script defer src="decoracao.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Custom Cursor (desktop pointer:fine only) -->
+  <div class="cursor" id="custom-cursor" aria-hidden="true">
+    <span class="cursor__label" id="cursor-label"></span>
+  </div>
+
+  <!-- 1. PRELOADER -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Carregando site do Sotam">
+    <div class="preloader__fundo" aria-hidden="true"></div>
+    <div class="preloader__sol" aria-hidden="true"><img src="img/girassol-b.webp" alt="" width="640" height="703"></div>
+    <div class="preloader__centro">
+      <p class="preloader__kicker">KZN Records <span>✦</span> Novo EP</p>
+      <svg class="preloader__assinatura" viewBox="0 0 901 335" aria-hidden="true" focusable="false">
+        <path class="preloader__traco" d="M481.6 20L481.6 20Q489.2 20 493 24.5Q496.8 29 496.8 34.8L496.8 34.8Q496.8 46.2 490.8 57.4Q484.8 68.6 475.4 79.3Q466 90 454.6 100Q443.2 110 432.2 119.2L432.2 119.2L423.4 126.6Q410.6 159.4 395.4 187.6Q380.2 215.8 361.4 237.2L361.4 237.2Q343.4 257 321.5 270.7Q299.6 284.4 275.3 293Q251.0 301.6 224.9 305.5Q198.8 309.4 172.2 309.4L172.2 309.4Q154.8 309.4 140.3 306.1Q125.8 302.8 113.8 297.8L113.8 297.8Q90.6 304 67.3 308.4Q44 312.8 20 314.2L20 314.2L20 308.4Q42.4 307.4 64.5 304.2Q86.6 301 108.4 295.4L108.4 295.4Q95.8 289 85.9 280.3Q76 271.6 69.4 261.4L69.4 261.4Q62.4 250.6 58.4 237.5Q54.4 224.4 54.4 208.4L54.4 208.4Q54.4 183.4 65.4 158.4L65.4 158.4Q76 134.6 93.8 116.5Q111.6 98.4 133.8 86.2Q156 74 181 67.8Q206 61.6 231.0 61.6L231.0 61.6Q241.2 61.6 252.0 63.2Q262.8 64.8 272.9 68.3Q283 71.8 291.9 77.1Q300.8 82.4 307.5 89.9Q314.2 97.4 318.1 107.2Q322 117 322 129.2L322 129.2Q322 139 318.3 148.2Q314.6 157.4 308.3 165.3Q302 173.2 293.6 179.6Q285.2 186 275.8 190L275.8 190L274.8 188.2Q282 183.4 288.1 177.1Q294.2 170.8 298.6 163.3Q303 155.8 305.5 147.4Q308 139 308 130.2L308 130.2Q308 114 300.7 102.1Q293.4 90.2 281.6 82.5Q269.8 74.8 254.8 71Q239.8 67.2 224.2 67.2L224.2 67.2Q200.8 67.2 177.5 73.6Q154.2 80 133.4 92Q112.6 104 95.9 121.2Q79.2 138.4 69 160L69 160Q63.8 172 61 184.2Q58.2 196.4 58.2 208.4L58.2 208.4Q58.2 224 61.9 236.3Q65.6 248.6 72.4 259.2L72.4 259.2Q79.2 269.8 89.9 278.7Q100.6 287.6 114.4 293.8L114.4 293.8Q149 284.4 182 270.8Q215.0 257.2 246.6 240.8L246.6 240.8Q270.8 228.2 293.7 214.5Q316.6 200.8 337.8 186.5Q359 172.2 378 157.9Q397 143.6 413.6 129.8L413.6 129.8Q418 121.2 422.4 110.3Q426.8 99.4 431.2 88L431.2 88Q436.2 75 441.3 62.7Q446.4 50.4 452.3 40.9Q458.2 31.4 465.4 25.7Q472.6 20 481.6 20ZM310 254.2L310 254.2Q340.4 230.8 365.3 201.2Q390.2 171.6 408.8 138.6L408.8 138.6Q392.8 151.6 374.4 165.2Q356 178.8 335.8 192.3Q315.6 205.8 293.6 218.9Q271.6 232 248.2 244L248.2 244Q217.0 260.2 185 273.4Q153 286.6 120 296L120 296Q131.2 300.2 144.2 302.9Q157.2 305.6 172.2 305.6L172.2 305.6Q191.8 305.6 210.2 301.8Q228.6 298 245.9 291.2Q263.2 284.4 279.2 275Q295.2 265.6 310 254.2ZM426.6 119L432.4 114Q438.2 109.2 445 103.4Q451.8 97.6 458.6 91.2Q465.4 84.8 471.6 78Q477.8 71.2 482.5 64Q487.2 56.8 490.1 49.5Q493 42.2 493 34.8L493 34.8Q493 30.4 490.1 27.1Q487.2 23.8 481.6 23.8L481.6 23.8Q473.6 23.8 466.8 30.7Q460 37.6 454.2 48.1Q448.4 58.6 443.7 71.1Q439 83.6 435.2 94.8L435.2 94.8Q433 101.2 430.9 107.5Q428.8 113.8 426.6 119L426.6 119ZM482.4 225.4L482.4 225.4Q479.2 225.4 477.1 223.1Q475 220.8 474.2 218L474.2 218Q469.8 222.8 465.2 227.1Q460.6 231.4 456 235.2L456 235.2Q450 240 444.3 242.9Q438.6 245.8 434.6 245.8L434.6 245.8Q427.6 245.8 424.6 241Q421.6 236.2 421.6 230.2L421.6 230.2Q421.6 218.8 426.6 205.5Q431.6 192.2 440.2 180.2L440.2 180.2Q445.8 172.4 452.6 165.7Q459.4 159 466.9 154Q474.4 149 482.2 146.1Q490 143.2 497.6 143.2L497.6 143.2Q503.2 143.2 506.5 145.9Q509.8 148.6 509.8 155L509.8 155Q509.8 160.4 507.6 166.2Q505.4 172 503 177.2L503 177.2Q500 183 496.8 188.2Q493.6 193.4 490.4 198L490.4 198Q484.4 206.2 477.4 214.6L477.4 214.6Q477.6 217.2 478.8 219.4Q480 221.6 482.4 221.6L482.4 221.6Q485.8 221.6 490.3 218.5Q494.8 215.4 499.2 211.1Q503.6 206.8 507.5 202.2Q511.4 197.6 513.8 194.8L513.8 194.8L516.4 197.8Q514.2 200.8 510.2 205.4Q506.2 210 501.4 214.5Q496.6 219 491.6 222.2Q486.6 225.4 482.4 225.4ZM453.8 232.2L453.8 232.2Q458.2 228.4 463.4 223.5Q468.6 218.6 473.6 213L473.6 213Q473.6 207 475.7 200.9Q477.8 194.8 481.4 189.2L481.4 189.2Q485 184 490 179.8Q495 175.6 500.4 174.8L500.4 174.8Q502.8 169.8 504.5 164.9Q506.2 160 506.2 155.2L506.2 155.2Q506.2 152.6 505 150.1Q503.8 147.6 500.8 147.6L500.8 147.6Q496.6 147.6 491.2 151.7Q485.8 155.8 479.9 162Q474 168.2 468.2 175.7Q462.4 183.2 457.6 189.8L457.6 189.8Q452 197.4 447.2 204.8Q442.4 212.2 438.9 218.8Q435.4 225.4 433.4 230.7Q431.4 236 431.4 239.4L431.4 239.4Q431.4 240.8 432.4 241.3Q433.4 241.8 434.6 241.8L434.6 241.8Q438.2 241.8 443.3 239.1Q448.4 236.4 453.8 232.2ZM557.4 143.8L558.2 142.6L538.4 142.6L538.4 137L562.2 137L586 103.8L610.8 103.8L594.4 125.2L585.6 137L604.8 137L604.8 142.6L581 142.6Q571.4 155.2 562.8 167.4Q554.2 179.6 544 194L544 194Q541 198.2 537.5 203.3Q534 208.4 531 213.6Q528 218.8 525.9 223.8Q523.8 228.8 523.8 232.8L523.8 232.8Q523.8 236.4 525.9 238.8Q528 241.2 533.2 241.2L533.2 241.2Q540 241.2 548.4 235.1Q556.8 229 565.6 219.6L565.6 219.6Q570.4 214.2 576 207.6Q581.6 201 586.4 194.8L586.4 194.8L589 197.8Q584.2 204 578.9 210.4Q573.6 216.8 568.6 222.2L568.6 222.2Q559 232.4 549.8 238.9Q540.6 245.4 532.2 245.4L532.2 245.4Q522.4 245.4 517.1 240.5Q511.8 235.6 511.8 226.8L511.8 226.8Q511.8 222 513.3 217.1Q514.8 212.2 517 207.4Q519.2 202.6 522 198Q524.8 193.4 527.4 189.2L527.4 189.2Q530 185 531.5 182.5Q533 180 534.4 177.8Q535.8 175.6 537.4 173.2Q539 170.8 541.8 166.8L541.8 166.8Q537.2 172.4 532.6 177.9Q528 183.4 523.4 189.2L523.4 189.2L514.8 199.8L512.2 196.8Q518.2 189.4 524.9 181.3Q531.6 173.2 537.7 165.9Q543.8 158.6 549 152.7Q554.2 146.8 557.4 143.8L557.4 143.8ZM678.8 214.8L678.8 214.8Q682.8 210.2 687.1 205Q691.4 199.8 695.4 194.8L695.4 194.8L698 197.8Q694 202.8 689.9 208.1Q685.8 213.4 681.8 217.4L681.8 217.4Q676.6 223.2 671.3 228.3Q666 233.4 660.8 237.2Q655.6 241 650.6 243.2Q645.6 245.4 641.2 245.4L641.2 245.4Q633.2 245.4 630.2 242Q627.2 238.6 627.2 233.2L627.2 233.2Q627.2 229 629 223.7Q630.8 218.4 633.4 213L633.4 213Q627.6 219.4 622 225.1Q616.4 230.8 610.8 235.2L610.8 235.2Q604.6 240 599.3 242.9Q594 245.8 589.4 245.8L589.4 245.8Q582.4 245.8 579.4 240.9Q576.4 236 576.4 229L576.4 229Q576.4 224 578 217.7Q579.6 211.4 582.2 204.9Q584.8 198.4 588.1 192Q591.4 185.6 595 180.2L595 180.2Q600.6 172.8 607.5 166.1Q614.4 159.4 621.8 154.3Q629.2 149.2 637 146.2Q644.8 143.2 652.2 143.2L652.2 143.2Q658.2 143.2 661.5 146.1Q664.8 149 664.8 154.8L664.8 154.8Q664.8 157.6 664.2 161.2L664.2 161.2L676.2 143.6L701.8 143.6L678.8 174Q663.8 193.8 649.8 214.2L649.8 214.2Q648.2 216.4 646.2 219.5Q644.2 222.6 642.4 225.9Q640.6 229.2 639.3 232.3Q638 235.4 638 237.8L638 237.8Q638 241.2 642.2 241.2L642.2 241.2Q646 241.2 650.3 239.2Q654.6 237.2 659.3 233.6Q664 230 668.9 225.2Q673.8 220.4 678.8 214.8ZM608.6 232.2L608.6 232.2Q615 227 621.8 220Q628.6 213 635.2 204.8L635.2 204.8Q640.8 198.4 645.6 191Q650.4 183.6 654.2 176.4L654.2 176.4Q656.6 171.8 658.8 166.2Q661 160.6 661 154.8L661 154.8Q661 152.4 659.8 150Q658.6 147.6 655.6 147.6L655.6 147.6Q651.2 147.6 645.3 152.2Q639.4 156.8 633.2 163.6Q627 170.4 621 178.2Q615 186 610.4 192.4L610.4 192.4Q605.2 199.6 600.8 206.7Q596.4 213.8 593.2 220Q590 226.2 588.1 231.1Q586.2 236 586.2 239L586.2 239Q586.2 241.8 589.4 241.8L589.4 241.8Q593 241.8 597.9 239.3Q602.8 236.8 608.6 232.2ZM878.2 194.8L880.8 197.8Q876.2 203.6 871.2 209.7Q866.2 215.8 861.4 221L861.4 221Q856.8 225.8 851.9 230.3Q847 234.8 842.2 238.1Q837.4 241.4 832.8 243.4Q828.2 245.4 824.2 245.4L824.2 245.4Q813.4 245.4 809 242Q804.6 238.6 804.6 232.8L804.6 232.8Q804.6 229 806.5 224.2Q808.4 219.4 811.5 214Q814.6 208.6 818.6 203Q822.6 197.4 826.8 191.8L826.8 191.8Q829.6 187.8 832.6 184.1Q835.6 180.4 838.4 176.8L838.4 176.8Q842.2 172.2 845.5 167.9Q848.8 163.6 851.3 160Q853.8 156.4 855.3 153.7Q856.8 151 856.8 149.2L856.8 149.2Q856.8 147.6 854.6 147.6L854.6 147.6Q850.8 147.6 846.1 149.7Q841.4 151.8 836.7 154.9Q832 158 827.7 161.4Q823.4 164.8 820.4 167.4L820.4 167.4Q815.6 172 810.6 177Q805.6 182 801 186.9Q796.4 191.8 792.5 196.1Q788.6 200.4 785.8 203.6L785.8 203.6L784.2 205.6Q780.4 211.8 776.5 217.8Q772.6 223.8 769.2 229Q765.8 234.2 762.9 238.5Q760 242.8 758.2 245.4L758.2 245.4L732.4 245.4Q737.6 238.8 746 227.3Q754.4 215.8 765.8 199.8L765.8 199.8Q770.6 193 775.5 186Q780.4 179 784.7 172.7Q789 166.4 792.4 161.2Q795.8 156 797.6 152.6L797.6 152.6Q798 151.8 798.4 150.6Q798.8 149.4 798.8 148.6L798.8 148.6Q798.8 147.6 797.6 147.6L797.6 147.6Q794.4 147.6 789.8 149.8Q785.2 152 780.4 155.2Q775.6 158.4 771.2 161.7Q766.8 165 764.2 167.4L764.2 167.4Q759.4 171.8 754.4 176.8Q749.4 181.8 744.9 186.7Q740.4 191.6 736.4 196.1Q732.4 200.6 729.6 203.8L729.6 203.8L728.4 205.2L728.4 205Q724.4 211.2 720.5 217.3Q716.6 223.4 713.1 228.7Q709.6 234 706.7 238.3Q703.8 242.6 701.8 245.4L701.8 245.4L676.2 245.4Q678.8 241.8 682.7 236.6Q686.6 231.4 691.2 225.1Q695.8 218.8 700.9 211.8Q706 204.8 711 197.8L711 197.8Q716 190.8 720.8 183.9Q725.6 177 729.7 171Q733.8 165 736.9 160.1Q740 155.2 741.6 152.2L741.6 152.2Q742 151.4 742.4 150.5Q742.8 149.6 742.8 148.8L742.8 148.8Q742.8 147.6 741.4 147.6L741.4 147.6Q739.6 147.6 737.1 149.6Q734.6 151.6 731.3 155.2Q728 158.8 724.2 163.6Q720.4 168.4 716 174L716 174L696.4 199.8L693.8 196.8L713.2 171.6Q717.6 166 721.7 160.9Q725.8 155.8 729.5 151.9Q733.2 148 736.5 145.8Q739.8 143.6 742.6 143.6L742.6 143.6Q747.8 143.6 750.3 146.5Q752.8 149.4 752.8 154.4L752.8 154.4Q752.8 159 748.9 167.6Q745 176.2 739.2 187L739.2 187Q744.2 181.6 750.1 175.6Q756 169.6 762.2 164.2L762.2 164.2Q765 161.8 769.5 158.3Q774 154.8 779.1 151.5Q784.2 148.2 789.2 145.9Q794.2 143.6 798 143.6L798 143.6Q803.6 143.6 806.3 146.5Q809 149.4 809 154.4L809 154.4Q809 159.2 805.3 167.5Q801.6 175.8 795.8 186.6L795.8 186.6Q800.8 181.2 806.6 175.4Q812.4 169.6 818.4 164.2L818.4 164.2Q821.6 161.2 826.1 157.7Q830.6 154.2 835.7 151Q840.8 147.8 846 145.7Q851.2 143.6 856 143.6L856 143.6Q860.6 143.6 863.8 146.4Q867 149.2 867 154.4L867 154.4Q867 158.6 865 164.1Q863 169.6 859.5 176.1Q856 182.6 851.4 189.9Q846.8 197.2 841.6 205.2L841.6 205.2Q837.8 210.8 834.4 216.1Q831 221.4 828.4 225.9Q825.8 230.4 824.3 233.9Q822.8 237.4 822.8 239.4L822.8 239.4Q822.8 241.2 825 241.2L825 241.2Q828.4 241.2 832.4 239.4Q836.4 237.6 840.8 234.5Q845.2 231.4 849.7 227.3Q854.2 223.2 858.6 218.4L858.6 218.4Q863.2 213.2 868.4 206.9Q873.6 200.6 878.2 194.8L878.2 194.8Z"/>
+      </svg>
+      <p class="preloader__frase">Fiquei o tempo que precisei</p>
+    </div>
+    <div class="preloader__rodape" aria-hidden="true">
+      <span>carregando</span>
+      <span class="preloader__linha"><span class="preloader__barra"></span></span>
+      <span class="preloader__counter" id="preloader-counter">0</span>
+    </div>
+    <div class="preloader__grao" aria-hidden="true"></div>
+  </div>
+
+  <!-- 2. NAV FIXA -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner container">
+      <a class="site-logo" href="#hero" aria-label="Sotam — Início">Sotam</a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#lancamento" data-nav-link="lancamento">Lançamento</a></li>
+          <li><a class="site-nav__link" href="#sobre" data-nav-link="sobre">Sobre</a></li>
+          <li><a class="site-nav__link" href="#trajetoria" data-nav-link="trajetoria">Trajetória</a></li>
+          <li><a class="site-nav__link" href="#discografia" data-nav-link="discografia">Discografia</a></li>
+          <li><a class="site-nav__link" href="#turne" data-nav-link="turne">Turnê</a></li>
+          <li><a class="site-nav__link" href="#contato" data-nav-link="contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--orange btn--sm" href="#lancamento" data-magnetic data-cursor="tocar">
+          <span class="btn__text">Ouvir agora</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menu de navegação"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Overlay Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" hidden>
+    <div class="mobile-menu__inner">
+      <div class="mobile-menu__top">
+        <span class="mobile-menu__tag">KZN RECORDS · 2026</span>
+        <button class="mobile-menu__close" id="mobile-menu-close" type="button" aria-label="Fechar menu">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Menu mobile">
+        <ul class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="#lancamento">Lançamento</a></li>
+          <li><a class="mobile-menu__link" href="#sobre">Sobre</a></li>
+          <li><a class="mobile-menu__link" href="#trajetoria">Trajetória</a></li>
+          <li><a class="mobile-menu__link" href="#discografia">Discografia</a></li>
+          <li><a class="mobile-menu__link" href="#turne">Turnê</a></li>
+          <li><a class="mobile-menu__link" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="btn btn--orange" href="#lancamento">Ouvir agora</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- 3. HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <p class="hero__kicker">KZN Records <span aria-hidden="true">✦</span> Novo EP 2026</p>
+
+        <h1 class="hero__title" id="hero-title" aria-label="SOTAM">
+          <span class="hero__char-wrap" aria-hidden="true"><span class="hero__char">S</span></span>
+          <span class="hero__char-wrap" aria-hidden="true"><span class="hero__char">O</span></span>
+          <span class="hero__char-wrap" aria-hidden="true"><span class="hero__char">T</span></span>
+          <span class="hero__char-wrap" aria-hidden="true"><span class="hero__char">A</span></span>
+          <span class="hero__char-wrap" aria-hidden="true"><span class="hero__char">M</span></span>
+        </h1>
+
+        <!-- Girassóis atrás do Sotam -->
+        <div class="hero__flor hero__flor--1" aria-hidden="true" data-parallax-mouse="26" data-parallax-scroll="-70">
+          <img src="img/girassol-b-caule.webp" alt="" width="640" height="1078">
+        </div>
+        <div class="hero__flor hero__flor--2" aria-hidden="true" data-parallax-mouse="-18" data-parallax-scroll="-40">
+          <img src="img/girassol-a-caule.webp" alt="" width="640" height="703">
+        </div>
+
+        <div class="hero__media">
+          <img
+            class="hero__photo"
+            src="img/sotam-recorte-hd.webp"
+            alt="Sotam em pé, de camiseta clara e calça jeans, olhando para a câmera"
+            width="511"
+            height="1700"
+            fetchpriority="high"
+          >
+        </div>
+
+        <!-- Girassóis à frente -->
+        <div class="hero__flor hero__flor--3" aria-hidden="true" data-parallax-mouse="34" data-parallax-scroll="-110">
+          <img src="img/girassol-a-caule.webp" alt="" width="640" height="703">
+        </div>
+        <div class="hero__flor hero__flor--4" aria-hidden="true" data-parallax-mouse="-30" data-parallax-scroll="-90">
+          <img src="img/girassol-b-caule.webp" alt="" width="640" height="1078">
+        </div>
+
+        <p class="hero__quote">Fiquei o tempo <span>que precisei</span></p>
+      </div>
+
+      <div class="hero__bottom container">
+        <div class="hero__copy">
+          <p class="hero__lead">
+            Entre malas feitas, fita crepe e céu laranja, Sotam fecha um ciclo no novo EP e leva o rap romântico brasileiro para a estrada com a turnê <strong>Bloco dos Apaixonados</strong>.
+          </p>
+          <div class="hero__ctas">
+            <a class="btn btn--orange" href="#lancamento" data-magnetic data-cursor="tocar">
+              <span class="btn__text">Ouvir agora</span>
+            </a>
+            <a class="btn btn--outline-dark" href="#turne" data-magnetic data-cursor="ver">
+              <span class="btn__text">Ver turnê</span>
+            </a>
+          </div>
+        </div>
+
+        <dl class="hero__meta">
+          <div>
+            <dt>Lançamento</dt>
+            <dd>10 . 09 . 26</dd>
+          </div>
+          <div>
+            <dt>Faixas</dt>
+            <dd>05 + 1 clipe</dd>
+          </div>
+          <div>
+            <dt>Turnê</dt>
+            <dd><span class="hero__script">Bloco dos Apaixonados</span></dd>
+          </div>
+        </dl>
+      </div>
+
+    </section>
+
+    <!-- 4. LANÇAMENTO -->
+    <section class="section section--creme lancamento" id="lancamento" aria-labelledby="lancamento-title">
+      <!-- Ramo de canto à direita (espelhado com scale: -1 1) -->
+      <div class="ramo-canto ramo-canto--dir ramo-canto--lancamento" data-ramo aria-hidden="true">
+        <!-- Versão provisória com girassóis existentes.
+             Quando gerar img/deco/ramo-canto.webp (900x1600): adicione a classe "ramo-canto--imagem",
+             comente .ramo-canto__comp e descomente o <img> abaixo. -->
+        <div class="ramo-canto__comp">
+          <img class="ramo-canto__flor ramo-canto__flor--1" src="img/girassol-b-caule.webp" alt="" width="640" height="1078" loading="lazy" decoding="async">
+          <img class="ramo-canto__flor ramo-canto__flor--2" src="img/girassol-a-caule.webp" alt="" width="640" height="703" loading="lazy" decoding="async">
+        </div>
+        <!-- Versão final com imagem única (900x1600):
+        <img class="ramo-canto__foto" src="img/deco/ramo-canto.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
+        -->
+      </div>
+      <div class="container">
+        <div class="section__head" data-reveal-group>
+          <p class="eyebrow" data-reveal>LANÇAMENTO · 10 SET 2026 · KZN RECORDS</p>
+          <h2 class="section__title" id="lancamento-title" data-reveal>FIQUEI O TEMPO QUE PRECISEI</h2>
+          <p class="section__subtitle" data-reveal>
+            O novo EP de Sotam responde ao capítulo anterior com produção de Rob e Felipe Phyre, malas prontas e cinco faixas sobre encerrar ciclos sem perder o calor.
+          </p>
+        </div>
+
+        <div class="vitrola" id="vitrola" data-reveal>
+          <div class="vitrola__lado">
+            <div class="vitrola__caixote">
+              <ol class="vitrola__faixas" id="vitrola-faixas" aria-label="Faixas do disco selecionado"></ol>
+              <div class="vitrola__tabua" aria-hidden="true">
+                <span class="vitrola__alca"></span>
+                <span class="vitrola__lado-a">Lado A</span>
+              </div>
+            </div>
+            <p class="vitrola__caixote-dica">Puxe um disco do caixote para tocar</p>
+          </div>
+
+          <div class="vitrola__toca">
+            <div class="vitrola__deck">
+            <span class="vitrola__parafuso" aria-hidden="true"></span><span class="vitrola__parafuso" aria-hidden="true"></span><span class="vitrola__parafuso" aria-hidden="true"></span><span class="vitrola__parafuso" aria-hidden="true"></span>
+            <span class="vitrola__marca" aria-hidden="true">KZN · direct drive</span>
+            <div class="vitrola__prato">
+              <span class="vitrola__base-braco" aria-hidden="true"></span>
+              <span class="vitrola__descanso" aria-hidden="true"></span>
+              <div class="vitrola__disco" id="vitrola-disco" aria-hidden="true" data-cursor="girar">
+                <span class="vitrola__brilho"></span>
+                <img class="vitrola__selo" id="vitrola-selo" src="img/capas/fiquei-o-tempo-que-precisei.webp" alt="" width="200" height="200" draggable="false">
+                <span class="vitrola__pino"></span>
+              </div>
+              <div class="vitrola__braco" id="vitrola-braco" role="slider" tabindex="0" data-cursor="arrastar"
+                aria-label="Braço da agulha. Enter ou Espaço baixa ou levanta a agulha; setas avançam ou voltam a prévia"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Agulha levantada">
+              <svg viewBox="0 0 120 330" aria-hidden="true" focusable="false">
+              <path class="vitrola__braco-alvo" d="M88 32 L88 220 Q88 262 58 286 L40 320" fill="none" stroke="transparent" stroke-width="34" stroke-linecap="round"/>
+              <rect x="83" y="-34" width="10" height="40" rx="3" fill="#9b958c"/>
+              <rect x="73" y="-40" width="30" height="26" rx="5" fill="#2b2622"/>
+              <rect x="73" y="-31" width="30" height="3" fill="#5a524a"/>
+              <circle cx="88" cy="32" r="26" fill="#3a2a1c"/>
+              <circle cx="88" cy="32" r="16" fill="#cfc3b0"/>
+              <circle cx="88" cy="32" r="6" fill="#2A1A0E"/>
+              <path d="M88 40 L88 220 Q88 262 58 286" fill="none" stroke="#d9cdb9" stroke-width="7" stroke-linecap="round"/>
+              <rect x="34" y="278" width="34" height="44" rx="5" transform="rotate(-38 51 300)" fill="#2A1A0E"/>
+              <rect x="40" y="284" width="22" height="10" rx="2" transform="rotate(-38 51 300)" fill="#D4621A"/>
+            </svg>
+              </div>
+            </div>
+            <span class="vitrola__luz" aria-hidden="true"></span>
+            <button class="vitrola__start" id="vitrola-start" type="button" aria-label="Start/Stop da vitrola: tocar ou pausar">start</button>
+            <div class="vitrola__rpm" aria-hidden="true"><span class="is-on">33</span><span>45</span></div>
+            <span class="vitrola__led" aria-hidden="true"></span>
+            <div class="vitrola__pitch" aria-hidden="true"><span class="vitrola__pitch-trilho"></span><span class="vitrola__pitch-botao"></span></div>
+            </div>
+            <p class="vitrola__dica" id="vitrola-dica">Arraste a agulha até o disco</p>
+          </div>
+
+          <div class="vitrola__info">
+            <div class="vitrola__capas" id="vitrola-capas" role="group" aria-label="Escolha um disco"></div>
+            <div class="vitrola__info-corpo">
+              <img class="vitrola__capa" id="vitrola-capa" src="img/capas/fiquei-o-tempo-que-precisei.webp" alt="Capa de Fiquei o Tempo que Precisei, de Sotam" width="320" height="320">
+              <p class="vitrola__artista">Sotam · KZN Records</p>
+              <h3 class="vitrola__titulo" id="vitrola-titulo">Fiquei o Tempo que Precisei</h3>
+              <p class="vitrola__meta" id="vitrola-meta">EP · 10 set 2026 · 5 faixas</p>
+              <p class="vitrola__texto" id="vitrola-texto"></p>
+              <a class="vitrola__ouvir" id="vitrola-ouvir" href="https://www.deezer.com/album/1062156422" target="_blank" rel="noopener">Ouvir completo no Deezer <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="vitrola__barra">
+            <div class="vitrola__controles">
+              <button class="vitrola__ctrl" id="vitrola-ant" type="button" aria-label="Faixa anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="3" height="14"/><polygon points="20,5 9,12 20,19"/></svg>
+              </button>
+              <button class="vitrola__play" id="vitrola-play" type="button" aria-label="Tocar prévia" data-cursor="tocar">
+                <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+                <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <button class="vitrola__ctrl" id="vitrola-prox" type="button" aria-label="Próxima faixa">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="4,5 15,12 4,19"/><rect x="17" y="5" width="3" height="14"/></svg>
+              </button>
+            </div>
+            <span class="vitrola__agora" id="vitrola-agora">Escolha uma faixa</span>
+            <div class="vitrola__onda" id="vitrola-onda" role="slider" tabindex="0" aria-label="Posição da prévia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <span class="vitrola__tempo" id="vitrola-tempo">0:00 / 0:30</span>
+            <p class="vitrola__sem-previa" id="vitrola-sem-previa" hidden>Prévia indisponível agora. <a id="vitrola-sem-previa-link" href="https://www.deezer.com/album/1062156422" target="_blank" rel="noopener">Ouvir no Deezer <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <p class="sr-only" id="vitrola-aviso" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. CLIPE NA TV DE TUBO -->
+    <section class="tv" id="clipe" aria-labelledby="tv-titulo">
+      <div class="rasgo rasgo--creme" aria-hidden="true"></div>
+      <div class="tv__gabinete">
+        <div class="tv__tela" id="tv-tela" data-ch="0">
+          <div class="tv__video" id="tv-video" aria-hidden="true"></div>
+          <canvas class="tv__chiado" id="tv-chiado" aria-hidden="true"></canvas>
+          <div class="tv__linhas" aria-hidden="true"></div>
+          <div class="tv__vidro" aria-hidden="true"></div>
+
+          <div class="tv__osd tv__osd--topo" aria-hidden="true">
+            <span class="tv__canal" id="tv-canal">CH 01</span>
+            <span class="tv__rec"><i></i> PLAY ▶</span>
+          </div>
+
+          <div class="tv__osd tv__osd--base">
+            <div class="tv__legenda">
+              <p class="tv__kicker">Videoclipe oficial · Sotam</p>
+              <h2 class="tv__titulo" id="tv-titulo">Bola Outro</h2>
+              <p class="tv__meta" id="tv-meta">Direção: Guilherme Nunes · KZN Records</p>
+            </div>
+            <div class="tv__controles">
+              <button class="tv__btn" type="button" id="tv-ant" aria-label="Canal anterior">CH ▼</button>
+              <button class="tv__btn" type="button" id="tv-prox" aria-label="Próximo canal">CH ▲</button>
+              <a class="tv__btn tv__btn--yt" id="tv-yt" href="https://www.youtube.com/watch?v=GUjRr5kBMJE" target="_blank" rel="noopener">Assistir com som ↗</a>
+            </div>
+          </div>
+          <p class="sr-only" id="tv-aviso" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOBRE — colagem: polaroid, girassóis e rabiscos -->
+    <section class="section sobre" id="sobre" aria-labelledby="sobre-title">
+      <!-- Guirlanda 1: emenda Lançamento/Clipe → Sobre -->
+      <div class="guirlanda guirlanda--a guirlanda--imagem" data-guirlanda aria-hidden="true">
+        <div class="guirlanda__inner">
+          <picture class="guirlanda__foto">
+            <source media="(max-width: 699px)" srcset="img/deco/guirlanda-folhas-estreita.webp" width="1000" height="186">
+            <img src="img/deco/guirlanda-folhas.webp" alt="" width="2000" height="371" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div class="sobre__grao" aria-hidden="true"></div>
+      <div class="sobre__ceu" aria-hidden="true">
+        <img class="sobre__nuvem sobre__nuvem--1" src="img/deco/nuvem-1.webp" alt="" width="755" height="621" loading="lazy" decoding="async">
+        <img class="sobre__nuvem sobre__nuvem--2" src="img/deco/nuvem-2.webp" alt="" width="900" height="250" loading="lazy" decoding="async">
+        <img class="sobre__nuvem sobre__nuvem--3" src="img/deco/nuvem-1.webp" alt="" width="755" height="621" loading="lazy" decoding="async">
+        <img class="sobre__nuvem sobre__nuvem--4" src="img/deco/nuvem-2.webp" alt="" width="900" height="250" loading="lazy" decoding="async">
+        <span class="sobre__reticula"></span>
+      </div>
+      <div class="container sobre__palco">
+
+        <div class="sobre__colagem">
+          <!-- "Sobre mim" manuscrito -->
+          <p class="sobre__rotulo" aria-hidden="true">
+            <img class="sobre__mini-sol" src="img/girassol-a.webp" alt="" width="64" height="62">
+            <span>Sobre mim</span>
+            <svg class="sobre__sublinha" viewBox="0 0 220 30" fill="none"><path d="M4 18 C60 6 120 6 214 12 M30 26 C90 18 150 18 200 22" /></svg>
+          </p>
+
+          <!-- rabisco laranja desenhado no scroll -->
+          <svg class="sobre__rabisco" viewBox="0 0 400 420" fill="none" aria-hidden="true">
+            <path d="M40 60 C 120 10, 260 20, 330 90 C 400 160, 360 260, 300 300 C 240 340, 150 330, 170 270 C 190 210, 300 230, 320 300 C 340 370, 260 410, 180 400" />
+          </svg>
+          <svg class="sobre__xx" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+            <path d="M10 12 L36 38 M36 12 L10 38 M70 10 L96 36 M96 10 L70 36 M14 62 C 40 76, 80 76, 108 58" />
+          </svg>
+
+          <!-- girassóis em volta da foto -->
+          <img class="sobre__sol sobre__sol--1" src="img/girassol-a-caule.webp" alt="" width="640" height="703" aria-hidden="true">
+          <img class="sobre__sol sobre__sol--2" src="img/girassol-b.webp" alt="" width="640" height="703" aria-hidden="true">
+          <img class="sobre__sol sobre__sol--3" src="img/girassol-a-caule.webp" alt="" width="640" height="703" aria-hidden="true">
+
+          <!-- a polaroid -->
+          <figure class="sobre__polaroid">
+            <span class="sobre__fita" aria-hidden="true"></span>
+            <button class="sobre__virar" id="sobre-virar" type="button" aria-pressed="false" aria-label="Virar a foto para ler o verso" data-cursor="virar">
+              <span class="sobre__faces">
+                <span class="sobre__frente">
+                  <img
+                    src="img/sotam-sobre.webp"
+                    alt="Sotam de regata branca, olhando para o lado, segurando um buquê de flores rosadas"
+                    width="736"
+                    height="920"
+                    loading="lazy"
+                  >
+                  <span class="sobre__legenda">
+                    <span>Sotam</span>
+                    <span class="sobre__legenda-dir">SP</span>
+                  </span>
+                  <span class="sobre__vire" aria-hidden="true">vire ↻</span>
+                </span>
+                <span class="sobre__verso" aria-hidden="true">
+                  <span class="sobre__verso-data">dez · 2026</span>
+                  <span class="sobre__verso-texto">Este site foi feito para mostrar o quanto eu gosto das músicas do Sotam.</span>
+                  <span class="sobre__verso-assina">— de um fã <img src="img/girassol-a.webp" alt="" width="64" height="62"></span>
+                </span>
+              </span>
+            </button>
+            <p class="sr-only" id="sobre-verso-aviso" aria-live="polite"></p>
+          </figure>
+
+          <!-- estrela -->
+          <svg class="sobre__estrela" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="50,2 58,32 88,12 70,40 98,50 70,60 88,88 58,68 50,98 42,68 12,88 30,60 2,50 30,40 12,12 42,32" />
+          </svg>
+        </div>
+
+        <div class="sobre__texto">
+          <p class="sobre__ola" aria-hidden="true">Oi, eu sou o</p>
+          <h2 class="sobre__nome" id="sobre-title">Sotam</h2>
+          <div class="sobre__bio" id="sobre-bio">
+            <p class="sobre__line sobre__line--intro">Thomaz Matos, rapper e compositor de São Paulo. Transformo o fim do amor em trilha sonora para quem precisou de tempo para seguir em frente.</p>
+            <dl class="sobre__fatos">
+              <div class="sobre__line sobre__fato">
+                <dt><span>01</span> Origem</dt>
+                <dd>Do trap das primeiras mixtapes ao rap melódico de &ldquo;Foi Assim&rdquo;, que passou mais de 200 dias no Top 200 do Spotify.</dd>
+              </div>
+              <div class="sobre__line sobre__fato">
+                <dt><span>02</span> Som</dt>
+                <dd>Hip hop, R&amp;B e funk carioca, com parcerias ao lado de Matheus Muniz, Carla Sol, Yngrid, Murica, Kweller e Enzo Cello.</dd>
+              </div>
+              <div class="sobre__line sobre__fato">
+                <dt><span>03</span> Hoje</dt>
+                <dd>À frente do selo <strong>KZN Records</strong>, lançou o EP <em>Fiquei o Tempo que Precisei</em> e roda o país com a turnê <em>Bloco dos Apaixonados</em>.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <ul class="sobre__links" role="list">
+          <li><a class="sobre__pilula" href="https://www.youtube.com/@Sotam" target="_blank" rel="noopener">youtube.com/@Sotam</a></li>
+          <li aria-hidden="true" class="sobre__asterisco">✶</li>
+          <li><a class="sobre__pilula sobre__pilula--sem" href="https://www.deezer.com/artist/14658753" target="_blank" rel="noopener">Ouvir no Deezer</a></li>
+          <li aria-hidden="true" class="sobre__asterisco">✶</li>
+          <li><a class="sobre__pilula" href="#contato">Shows &amp; contratações</a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- 7. TRAJETÓRIA: capítulos em tela cheia com colagem -->
+    <section class="section trajetoria" id="trajetoria" aria-labelledby="trajetoria-title">
+      <div class="rasgo rasgo--cafe rasgo--inv" aria-hidden="true"></div>
+      <!-- Guirlanda 2: emenda Sobre → Trajetória -->
+      <div class="guirlanda guirlanda--b guirlanda--imagem guirlanda--trancada" data-guirlanda aria-hidden="true">
+        <div class="guirlanda__inner">
+          <picture class="guirlanda__foto">
+            <source media="(max-width: 699px)" srcset="img/deco/guirlanda-estreita.webp" width="1000" height="162">
+            <img src="img/deco/guirlanda-larga.webp" alt="" width="2000" height="323" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+
+      <div class="trj" id="trajetoria-palco">
+        <header class="trj__cabeca">
+          <p class="trj__eyebrow">De 2019 a 2026 · uma fase por tela</p>
+          <h2 class="trj__secao-titulo" id="trajetoria-title">TRAJETÓRIA</h2>
+        </header>
+
+        <div class="trj__capitulos" id="trajetoria-capitulos">
+
+          <!-- CAPÍTULO 1 · 2019 -->
+          <article class="trj__cap is-ativo" id="trj-cap-1" aria-labelledby="trj-tit-1" data-ano="2019">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto"
+                  src="https://images.unsplash.com/photo-1531651008558-ed1740375b39?auto=format&fit=crop&w=1800&q=75"
+                  alt="Microfone condensador em estúdio de gravação, em preto e branco"
+                  width="1800"
+                  height="1200"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 01 de 08</p>
+                <p class="trj__ano">2019</p>
+                <h3 class="trj__titulo" id="trj-tit-1">Songs for Smoke, Vol. 1</h3>
+                <p class="trj__texto">Primeiros passos em catálogo solo, junto à mixtape Type Hit Vol. 1 e o single “Venus Ivy”.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2019" aria-hidden="true">
+                <!-- Fumaça desenhada (Songs for Smoke) -->
+                <div class="trj__item trj__fumaca" data-colagem>
+                  <svg viewBox="0 0 220 260" fill="none" focusable="false">
+                    <path d="M84 248 C62 204, 126 184, 100 134 C76 88, 144 74, 118 22" stroke="rgba(254,243,226,0.38)" stroke-width="26" stroke-linecap="round"/>
+                    <path d="M130 240 C158 192, 92 162, 134 114 C168 74, 114 52, 148 16" stroke="rgba(254,243,226,0.22)" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M58 222 C36 178, 86 154, 66 112 C48 76, 94 58, 82 28" stroke="rgba(244,174,82,0.18)" stroke-width="12" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <!-- Fita cassete de mixtape com etiqueta à mão -->
+                <div class="trj__item trj__mixtape" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--topo"></span>
+                  <div class="trj__cassete trj__cassete--foto">
+                    <img src="img/deco/fita-cassete.webp" alt="" width="900" height="596" loading="lazy" decoding="async">
+                    <span class="trj__mao trj__cassete-nome">Type Hit Vol. 1</span>
+                  </div>
+                </div>
+
+                <!-- Canhoto de ingresso de show pequeno -->
+                <div class="trj__item trj__canhoto" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--canto"></span>
+                  <div class="trj__canhoto-corpo">
+                    <div class="trj__canhoto-esq">
+                      <span class="trj__canhoto-tag">SHOW INDEPENDENTE</span>
+                      <strong>SOTAM · AO VIVO</strong>
+                      <small>São Paulo · 2019 · Porta R$ 15</small>
+                    </div>
+                    <div class="trj__canhoto-dir">
+                      <span>ADMIT</span>
+                      <b>0042</b>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nota adesiva amarela -->
+                <div class="trj__item trj__postit" data-colagem data-mobile>
+                  <span class="trj__mao">“Venus Ivy”</span>
+                  <span class="trj__postit-sub">single #01 · catálogo solo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 2 · 2022 -->
+          <article class="trj__cap" id="trj-cap-2" aria-labelledby="trj-tit-2" data-ano="2022">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto"
+                  src="https://images.unsplash.com/photo-1716126221482-1ab3a301ca29?auto=format&fit=crop&w=1800&q=75"
+                  alt="Horizonte de São Paulo ao pôr do sol alaranjado"
+                  width="1800"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 02 de 08</p>
+                <p class="trj__ano">2022</p>
+                <h3 class="trj__titulo" id="trj-tit-2">Álbum “CRUSH” &amp; Deluxe</h3>
+                <p class="trj__texto">Projeto que marca a assinatura melódica e aproxima Sotam do público do rap romântico brasileiro.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2022" aria-hidden="true">
+                <!-- Recorte de jornal com borda rasgada -->
+                <div class="trj__item trj__jornal" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--topo"></span>
+                  <span class="trj__jornal-secao">CULTURA &amp; MÚSICA · SP · 2022</span>
+                  <strong class="trj__jornal-manchete">RAP ROMÂNTICO</strong>
+                  <p class="trj__jornal-linha">Versão Deluxe consolida assinatura melódica de Sotam na nova cena nacional.</p>
+                </div>
+
+                <!-- Bilhete de amor dobrado -->
+                <div class="trj__item trj__bilhete" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--topo"></span>
+                  <span class="trj__bilhete-dobra"></span>
+                  <span class="trj__mao trj__bilhete-texto">pra ouvir no<br>fim da tarde...</span>
+                  <span class="trj__bilhete-assina">— CRUSH, 2022</span>
+                </div>
+
+                <!-- Coração recortado de papel artesanal -->
+                <div class="trj__item trj__coracao" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--mini"></span>
+                  <svg viewBox="0 0 140 130" focusable="false">
+                    <path d="M70 118 L24 72 C7 54, 12 24, 36 17 C51 13, 64 22, 70 34 C76 21, 90 13, 106 18 C128 25, 133 55, 115 73 Z" fill="#C94B24" stroke="#FEF3E2" stroke-width="2" stroke-dasharray="4 3"/>
+                  </svg>
+                </div>
+
+                <!-- Carimbo postal -->
+                <div class="trj__item trj__carimbo-redondo" data-colagem>
+                  <span>ED. DELUXE</span>
+                  <strong>CRUSH</strong>
+                  <span>2022 · BR</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 3 · 2023 -->
+          <article class="trj__cap" id="trj-cap-3" aria-labelledby="trj-tit-3" data-ano="2023">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto"
+                  src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1800&q=75"
+                  alt="Palco de show iluminado em dourado com público de braços erguidos"
+                  width="1800"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 03 de 08</p>
+                <p class="trj__ano">2023</p>
+                <h3 class="trj__titulo" id="trj-tit-3">3AM (PXT4 RASA) &amp; Singles</h3>
+                <p class="trj__texto">Versão original, remix e os singles “UH LALA” e “B.U.N.D.A” ampliam o alcance nacional.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2023" aria-hidden="true">
+                <!-- Lua em recorte de papel -->
+                <div class="trj__item trj__lua" data-colagem>
+                  <span class="trj__crepe trj__crepe--mini"></span>
+                  <svg viewBox="0 0 120 120" focusable="false">
+                    <path d="M74 14 C44 16, 22 40, 24 70 C26 98, 52 114, 80 108 C56 100, 46 78, 52 54 C56 36, 66 23, 74 14 Z" fill="#F4AE52"/>
+                    <circle cx="88" cy="36" r="3" fill="#FEF3E2"/>
+                    <circle cx="98" cy="56" r="2" fill="#FEF3E2"/>
+                    <path d="M84 74 L87 82 L95 85 L87 88 L84 96 L81 88 L73 85 L81 82 Z" fill="#FEF3E2"/>
+                  </svg>
+                </div>
+
+                <!-- Despertador retrô marcando 3:00 -->
+                <div class="trj__item trj__relogio" data-colagem data-mobile>
+                  <img class="trj__relogio-foto" src="img/deco/despertador-3am.webp" alt="" width="900" height="517" loading="lazy" decoding="async">
+                  <span class="trj__relogio-tag">PXT4 RASA</span>
+                </div>
+
+                <!-- Recorte tipográfico UH LALA -->
+                <div class="trj__item trj__recorte-faixa" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--canto"></span>
+                  <strong>UH LALA</strong>
+                  <span class="trj__recorte-sub">+ “B.U.N.D.A” · SINGLES 2023</span>
+                </div>
+
+                <!-- Carimbo / tique REMIX -->
+                <div class="trj__item trj__tique" data-colagem data-mobile>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <polyline points="4 13 9 18 20 6"></polyline>
+                  </svg>
+                  <span class="trj__mao">REMIX</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 4 · 2024 (capa quadrada) -->
+          <article class="trj__cap trj__cap--capa" id="trj-cap-4" aria-labelledby="trj-tit-4" data-ano="2024">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto trj__foto--blur"
+                  src="img/capas/para-nunca-nos-tornarmos-estranhos.webp"
+                  alt="Capa do álbum Para Nunca nos Tornarmos Estranhos, de Sotam"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 04 de 08</p>
+                <p class="trj__ano">2024</p>
+                <h3 class="trj__titulo" id="trj-tit-4">TRÊS2 &amp; Para Nunca nos Tornarmos Estranhos</h3>
+                <p class="trj__texto">Parceria com Kweller e Enzo Cello, “Seu Gosto”, “SEM PAUSA” e o início da fase mais confessional.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2024" aria-hidden="true">
+                <!-- Capa nítida colada como polaroid -->
+                <div class="trj__item trj__polaroid" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--topo"></span>
+                  <img src="img/capas/para-nunca-nos-tornarmos-estranhos.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                  <span class="trj__mao trj__polaroid-legenda">fase confessional · 24</span>
+                </div>
+
+                <!-- Página de caderno com rabisco -->
+                <div class="trj__item trj__caderno" data-colagem data-mobile>
+                  <span class="trj__caderno-furos"><i></i><i></i><i></i><i></i></span>
+                  <span class="trj__caderno-kicker">TRÊS2 · c/ Kweller &amp; Enzo Cello</span>
+                  <span class="trj__mao trj__caderno-nota">“Seu Gosto”</span>
+                  <svg class="trj__caderno-rabisco" viewBox="0 0 180 42" fill="none" focusable="false">
+                    <path d="M6 26 C38 8, 62 36, 98 18 C124 6, 146 32, 174 14 M22 36 C70 28, 122 34, 162 28" stroke="#D4621A" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <!-- Fita crepe escrita SEM PAUSA -->
+                <div class="trj__item trj__fita-escrita" data-colagem data-mobile>
+                  <span class="trj__mao">SEM PAUSA</span>
+                </div>
+
+                <!-- Carimbo TRÊS2 -->
+                <div class="trj__item trj__carimbo-quadrado" data-colagem>
+                  <span>FEAT.</span>
+                  <strong>TRÊS2</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 5 · 2025 (capa quadrada) -->
+          <article class="trj__cap trj__cap--capa" id="trj-cap-5" aria-labelledby="trj-tit-5" data-ano="2025">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto trj__foto--blur"
+                  src="img/capas/nos-tornamos-estranhos.webp"
+                  alt="Capa do álbum Nos Tornamos Estranhos, de Sotam"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 05 de 08</p>
+                <p class="trj__ano">2025</p>
+                <h3 class="trj__titulo" id="trj-tit-5">Até o Próximo Carnaval Vol. 2 &amp; Nos Tornamos Estranhos</h3>
+                <p class="trj__texto">Fusão de R&amp;B, trap e funk carioca prepara o terreno para o maior salto de audiência da carreira.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2025a" aria-hidden="true">
+                <!-- Confete e serpentina em papel -->
+                <div class="trj__item trj__confete" data-colagem>
+                  <svg viewBox="0 0 360 280" fill="none" focusable="false">
+                    <path d="M24 62 C52 24, 72 92, 108 56 C132 32, 152 68, 178 40" stroke="#F4AE52" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M210 228 C246 196, 266 254, 304 222 C328 202, 340 224, 352 204" stroke="#D4621A" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="282" y="34" width="16" height="9" rx="1" transform="rotate(24 282 34)" fill="#FEF3E2"/>
+                    <rect x="318" y="76" width="14" height="8" rx="1" transform="rotate(-18 318 76)" fill="#F4AE52"/>
+                    <circle cx="52" cy="196" r="6" fill="#FEF3E2"/>
+                    <rect x="78" y="232" width="15" height="9" rx="1" transform="rotate(-32 78 232)" fill="#F4AE52"/>
+                    <circle cx="256" cy="54" r="5" fill="#D4621A"/>
+                    <polygon points="326,156 340,164 330,176" fill="#FEF3E2"/>
+                  </svg>
+                </div>
+
+                <!-- Capa nítida colada -->
+                <div class="trj__item trj__capa-colada" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--canto-esq"></span>
+                  <span class="trj__crepe trj__crepe--canto-dir"></span>
+                  <img src="img/capas/nos-tornamos-estranhos.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Pulseira / abadá de bloco -->
+                <div class="trj__item trj__pulseira" data-colagem data-mobile>
+                  <span class="trj__pulseira-trava"></span>
+                  <span class="trj__pulseira-texto">CARNAVAL VOL. 2 ✦ SOTAM ✦ 2025</span>
+                </div>
+
+                <!-- Recorte R&B · trap · funk -->
+                <div class="trj__item trj__recorte-generos" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--mini"></span>
+                  <strong>R&amp;B · TRAP · FUNK</strong>
+                  <span class="trj__mao">carioca</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 6 · 2025 (capa quadrada) -->
+          <article class="trj__cap trj__cap--capa" id="trj-cap-6" aria-labelledby="trj-tit-6" data-ano="2025">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto trj__foto--blur"
+                  src="img/capas/fique-o-tempo-que-precisar.webp"
+                  alt="Capa do EP Fique o Tempo que Precisar, de Sotam"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 06 de 08</p>
+                <p class="trj__ano">2025</p>
+                <h3 class="trj__titulo" id="trj-tit-6">EP “Fique o Tempo que Precisar”</h3>
+                <p class="trj__texto">O hit “Foi Assim” passa de 200 dias no Top 200 do Spotify Brasil e chega ao #7 no Viral Brasil.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2025b" aria-hidden="true">
+                <!-- Capa nítida colada -->
+                <div class="trj__item trj__capa-colada" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--topo"></span>
+                  <img src="img/capas/fique-o-tempo-que-precisar.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Recorte de parada musical -->
+                <div class="trj__item trj__parada" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--canto"></span>
+                  <span class="trj__parada-cabeca">PARADA MUSICAL · SPOTIFY BRASIL</span>
+                  <div class="trj__parada-destaque">
+                    <span class="trj__parada-num">#7</span>
+                    <span class="trj__parada-info">
+                      <strong>Viral Brasil</strong>
+                      <small>200 dias no Top 200</small>
+                    </span>
+                  </div>
+                  <div class="trj__parada-faixa">
+                    <span class="trj__mao">“Foi Assim”</span>
+                    <span>★ EM ALTA</span>
+                  </div>
+                </div>
+
+                <!-- Estrela de papel recortada -->
+                <div class="trj__item trj__estrela-papel" data-colagem data-mobile>
+                  <svg viewBox="0 0 120 120" focusable="false">
+                    <polygon points="60,6 74,42 114,44 82,68 92,108 60,84 28,108 38,68 6,44 46,42" fill="#F4AE52" stroke="#FEF3E2" stroke-width="2"/>
+                    <line x1="60" y1="6" x2="60" y2="84" stroke="rgba(42,26,14,0.18)" stroke-width="2"/>
+                  </svg>
+                </div>
+
+                <!-- Carimbo 200 dias -->
+                <div class="trj__item trj__carimbo-redondo trj__carimbo-redondo--claro" data-colagem>
+                  <span>TOP 200</span>
+                  <strong>200+</strong>
+                  <span>DIAS</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 7 · 2026 (capa quadrada) -->
+          <article class="trj__cap trj__cap--capa" id="trj-cap-7" aria-labelledby="trj-tit-7" data-ano="2026">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto trj__foto--blur"
+                  src="img/capas/ate-o-proximo-carnaval-3.webp"
+                  alt="Capa do álbum Até o Próximo Carnaval, Vol. 3, de Sotam"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 07 de 08</p>
+                <p class="trj__ano">2026</p>
+                <h3 class="trj__titulo" id="trj-tit-7">Até o Próximo Carnaval, Vol. 3</h3>
+                <p class="trj__texto">Terceiro volume da série carnavalesca pela KZN Records, com “Bloco dos Apaixonados” e Carla Sol.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2026a" aria-hidden="true">
+                <!-- Confete e serpentina -->
+                <div class="trj__item trj__confete" data-colagem>
+                  <svg viewBox="0 0 360 280" fill="none" focusable="false">
+                    <path d="M18 214 C56 176, 86 244, 128 202 C156 174, 184 214, 212 184" stroke="#F4AE52" stroke-width="6.5" stroke-linecap="round"/>
+                    <path d="M182 44 C222 14, 250 76, 294 38 C320 18, 336 46, 350 28" stroke="#FEF3E2" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+                    <rect x="44" y="42" width="16" height="9" rx="1" transform="rotate(-22 44 42)" fill="#D4621A"/>
+                    <circle cx="96" cy="74" r="6" fill="#F4AE52"/>
+                    <rect x="302" y="138" width="16" height="9" rx="1" transform="rotate(30 302 138)" fill="#F4AE52"/>
+                    <polygon points="274,234 290,240 278,254" fill="#FEF3E2"/>
+                    <circle cx="328" cy="212" r="5" fill="#D4621A"/>
+                  </svg>
+                </div>
+
+                <!-- Capa nítida colada -->
+                <div class="trj__item trj__capa-colada" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--canto-esq"></span>
+                  <span class="trj__crepe trj__crepe--canto-dir"></span>
+                  <img src="img/capas/ate-o-proximo-carnaval-3.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Pulseira de bloco "Bloco dos Apaixonados" -->
+                <div class="trj__item trj__pulseira trj__pulseira--laranja" data-colagem data-mobile>
+                  <span class="trj__pulseira-trava"></span>
+                  <span class="trj__pulseira-texto">BLOCO DOS APAIXONADOS ✦ VOL. 3</span>
+                </div>
+
+                <!-- Recorte KZN + Carla Sol -->
+                <div class="trj__item trj__etiqueta-kzn" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--mini"></span>
+                  <span class="trj__etiqueta-selo">KZN RECORDS · 2026</span>
+                  <span class="trj__mao">c/ Carla Sol ♥</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPÍTULO 8 · 2026 (capa quadrada) -->
+          <article class="trj__cap trj__cap--capa" id="trj-cap-8" aria-labelledby="trj-tit-8" data-ano="2026">
+            <figure class="trj__fundo">
+              <div class="trj__foto-wrap">
+                <img
+                  class="trj__foto trj__foto--blur"
+                  src="img/capas/fiquei-o-tempo-que-precisei.webp"
+                  alt="Capa do EP Fiquei o Tempo que Precisei, de Sotam"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="trj__veu" aria-hidden="true"></div>
+            </figure>
+
+            <div class="trj__grade">
+              <div class="trj__conteudo">
+                <p class="trj__fase">Capítulo 08 de 08</p>
+                <p class="trj__ano">2026</p>
+                <h3 class="trj__titulo" id="trj-tit-8">Fiquei o Tempo que Precisei &amp; Turnê</h3>
+                <p class="trj__texto">EP resposta, clipe em plano-sequência de 13 minutos e a turnê nacional Bloco dos Apaixonados.</p>
+              </div>
+
+              <div class="trj__colagem trj__colagem--2026b" aria-hidden="true">
+                <!-- Girassol recortado -->
+                <div class="trj__item trj__girassol" data-colagem data-mobile>
+                  <img src="img/girassol-a.webp" alt="" width="240" height="232" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Capa nítida colada -->
+                <div class="trj__item trj__capa-colada" data-colagem data-mobile>
+                  <span class="trj__crepe trj__crepe--topo"></span>
+                  <img src="img/capas/fiquei-o-tempo-que-precisei.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Etiqueta de bagagem (luggage tag) -->
+                <div class="trj__item trj__bagagem" data-colagem data-mobile>
+                  <svg class="trj__bagagem-corda" viewBox="0 0 76 74" fill="none" focusable="false" aria-hidden="true">
+                    <path d="M38 64 C20 46, 12 16, 38 10 C64 4, 56 46, 38 64" stroke="rgba(18,10,4,0.42)" stroke-width="4.2" stroke-linecap="round" transform="translate(1.5 2.5)"/>
+                    <path d="M38 64 C20 46, 12 16, 38 10 C64 4, 56 46, 38 64" stroke="#CBB087" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M38 64 C20 46, 12 16, 38 10 C64 4, 56 46, 38 64" stroke="#85653E" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.4 3.4"/>
+                    <path d="M38 64 C20 46, 12 16, 38 10 C64 4, 56 46, 38 64" stroke="#EFE1C5" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.8 4" stroke-dashoffset="1.8"/>
+                    <ellipse cx="38" cy="61" rx="5.6" ry="3.8" fill="#B8986B" stroke="#755633" stroke-width="1.1"/>
+                    <path d="M33.5 60.5 C36 58.6, 40 58.6, 42.5 60.5" stroke="#EAD9BA" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M34 62.6 C36.5 64.2, 39.5 64.2, 42 62.6" stroke="#6E4F2C" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M34.5 63.5 C31 66, 28 69, 26.5 72" stroke="#C4A87E" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M34.5 63.5 C31 66, 28 69, 26.5 72" stroke="#82633C" stroke-width="0.9" stroke-dasharray="1.6 2.2" stroke-linecap="round"/>
+                    <path d="M41.5 63.5 C44.5 66, 47 68.5, 48.5 71" stroke="#C4A87E" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M41.5 63.5 C44.5 66, 47 68.5, 48.5 71" stroke="#82633C" stroke-width="0.9" stroke-dasharray="1.6 2.2" stroke-linecap="round"/>
+                  </svg>
+                  <span class="trj__bagagem-furo" aria-hidden="true"></span>
+                  <span class="trj__bagagem-cod">KZN · BR · 2026</span>
+                  <strong>BLOCO DOS APAIXONADOS</strong>
+                  <span class="trj__bagagem-linha" aria-hidden="true"></span>
+                  <span class="trj__mao">13 min · plano-seq.</span>
+                </div>
+
+                <!-- Passagem / ingresso da turnê com canhoto destacável -->
+                <div class="trj__item trj__passagem" data-colagem>
+                  <div class="trj__passagem-corpo">
+                    <div class="trj__passagem-info">
+                      <small>PASSAGEM · TURNÊ NACIONAL</small>
+                      <strong>SP · RJ · BH · CWB</strong>
+                      <span>EP RESPOSTA · 2026</span>
+                    </div>
+                    <div class="trj__passagem-rodape" aria-hidden="true">
+                      <span class="trj__passagem-serie">Nº 0026-08</span>
+                      <span class="trj__passagem-barras"></span>
+                    </div>
+                    <span class="trj__passagem-carimbo" aria-hidden="true"><span>VÁLIDO</span></span>
+                  </div>
+                  <div class="trj__passagem-canhoto" aria-hidden="true">
+                    <span class="trj__passagem-canhoto-tag">CANHOTO</span>
+                    <strong class="trj__passagem-canhoto-num">08·26</strong>
+                    <span class="trj__passagem-canhoto-barras"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <nav class="trj__nav" id="trajetoria-nav" aria-label="Navegar pelos capítulos da trajetória">
+          <div class="trj__nav-interno">
+            <ol class="trj__anos">
+              <li><button class="trj__ano-btn is-ativo" type="button" data-trj-alvo="0" aria-current="step" aria-label="Capítulo 1: 2019 — Songs for Smoke, Vol. 1"><span>01</span><b>2019</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="1" aria-label="Capítulo 2: 2022 — Álbum CRUSH e Deluxe"><span>02</span><b>2022</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="2" aria-label="Capítulo 3: 2023 — 3AM (PXT4 RASA) e Singles"><span>03</span><b>2023</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="3" aria-label="Capítulo 4: 2024 — TRÊS2 e Para Nunca nos Tornarmos Estranhos"><span>04</span><b>2024</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="4" aria-label="Capítulo 5: 2025 — Até o Próximo Carnaval Vol. 2 e Nos Tornamos Estranhos"><span>05</span><b>2025</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="5" aria-label="Capítulo 6: 2025 — EP Fique o Tempo que Precisar"><span>06</span><b>2025</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="6" aria-label="Capítulo 7: 2026 — Até o Próximo Carnaval, Vol. 3"><span>07</span><b>2026</b></button></li>
+              <li><button class="trj__ano-btn" type="button" data-trj-alvo="7" aria-label="Capítulo 8: 2026 — Fiquei o Tempo que Precisei e Turnê"><span>08</span><b>2026</b></button></li>
+            </ol>
+            <div class="trj__trilho" aria-hidden="true">
+              <span class="trj__barra" id="trajetoria-barra"></span>
+            </div>
+          </div>
+          <p class="trj__contagem" id="trajetoria-contagem">01 / 08</p>
+        </nav>
+        <p class="sr-only" id="trajetoria-aviso" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 8. DISCOGRAFIA -->
+    <section class="section section--creme discografia" id="discografia" aria-labelledby="discografia-title">
+      <!-- Galho de madeira de onde descem os cordões do varal -->
+      <div class="varal-galho" id="varal-galho" aria-hidden="true"><img src="img/deco/galho.webp" alt="" width="2400" height="404" decoding="async"></div>
+      <div class="varal-cordas" id="varal-cordas" aria-hidden="true"></div>
+      <!-- Ramo de canto à esquerda -->
+      <div class="ramo-canto ramo-canto--esq ramo-canto--discografia" data-ramo aria-hidden="true">
+        <!-- Versão provisória com girassóis existentes.
+             Quando gerar img/deco/ramo-canto.webp (900x1600): adicione a classe "ramo-canto--imagem",
+             comente .ramo-canto__comp e descomente o <img> abaixo. -->
+        <div class="ramo-canto__comp">
+          <img class="ramo-canto__flor ramo-canto__flor--1" src="img/girassol-b-caule.webp" alt="" width="640" height="1078" loading="lazy" decoding="async">
+          <img class="ramo-canto__flor ramo-canto__flor--2" src="img/girassol-a-caule.webp" alt="" width="640" height="703" loading="lazy" decoding="async">
+        </div>
+        <!-- Versão final com imagem única (900x1600):
+        <img class="ramo-canto__foto" src="img/deco/ramo-canto.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
+        -->
+      </div>
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="eyebrow" data-reveal>CATÁLOGO SELECIONADO · KZN RECORDS</p>
+            <h2 class="section__title" id="discografia-title" data-reveal>DISCOGRAFIA</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar discografia por formato" data-reveal>
+            <button class="filter-chip is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+            <button class="filter-chip" type="button" data-filter="album" aria-pressed="false">Álbuns</button>
+            <button class="filter-chip" type="button" data-filter="ep" aria-pressed="false">EPs</button>
+            <button class="filter-chip" type="button" data-filter="single" aria-pressed="false">Singles</button>
+          </div>
+        </div>
+
+        <div class="varal" id="varal">
+          <p class="varal__dica-mobile" aria-hidden="true">Deslize pelo varal →</p>
+          <p class="varal__dica-puxar" aria-hidden="true"><span class="so-desktop">Puxe uma foto para tirar do varal. Ela volta sozinha.</span><span class="so-celular">Segure e puxe uma foto para tirar do varal.</span></p>
+          <div class="varal__scroll">
+            <div class="varal__palco" id="varal-palco">
+              <!-- Barbantes em curva de catenária (ajustados pelo decoracao.js) -->
+              <div class="varal__fios" aria-hidden="true">
+                <svg class="varal__fio varal__fio--1" id="varal-fio-1" viewBox="0 0 1000 84" preserveAspectRatio="none" focusable="false">
+                  <path class="varal__fio-sombra" d="M 0 14 Q 500 94 1000 14" />
+                  <path class="varal__fio-base" d="M 0 12 Q 500 92 1000 12" />
+                  <path class="varal__fio-trama" d="M 0 12 Q 500 92 1000 12" />
+                </svg>
+                <svg class="varal__fio varal__fio--2" id="varal-fio-2" viewBox="0 0 1000 84" preserveAspectRatio="none" focusable="false">
+                  <path class="varal__fio-sombra" d="M 0 14 Q 500 94 1000 14" />
+                  <path class="varal__fio-base" d="M 0 12 Q 500 92 1000 12" />
+                  <path class="varal__fio-trama" d="M 0 12 Q 500 92 1000 12" />
+                </svg>
+              </div>
+
+              <ul class="disco-grid varal__lista" id="disco-grid">
+                <li class="disco-card disco-card--toca varal__item" data-category="ep" style="--tilt: -4.2deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <button class="disco-card__capa" type="button" data-disco="0" data-cursor="tocar" aria-label="Tocar Fiquei o Tempo que Precisei na vitrola">
+                        <img src="img/capas/fiquei-o-tempo-que-precisei.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                        <span class="disco-card__play" aria-hidden="true">▶ Tocar na vitrola</span>
+                      </button>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Fiquei o Tempo que Precisei · 2026</h3>
+                      <p class="disco-card__meta">EP · 2026</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card disco-card--toca varal__item" data-category="album" style="--tilt: 3.1deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <button class="disco-card__capa" type="button" data-disco="1" data-cursor="tocar" aria-label="Tocar Até o Próximo Carnaval, Vol. 3 na vitrola">
+                        <img src="img/capas/ate-o-proximo-carnaval-3.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                        <span class="disco-card__play" aria-hidden="true">▶ Tocar na vitrola</span>
+                      </button>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Até o Próximo Carnaval, Vol. 3 · 2026</h3>
+                      <p class="disco-card__meta">Álbum · 2026</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card disco-card--toca varal__item" data-category="single" style="--tilt: -2.4deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <button class="disco-card__capa" type="button" data-disco="2" data-cursor="tocar" aria-label="Tocar Sinceramente na vitrola">
+                        <img src="img/capas/sinceramente.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                        <span class="disco-card__play" aria-hidden="true">▶ Tocar na vitrola</span>
+                      </button>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Sinceramente · 2025</h3>
+                      <p class="disco-card__meta">Single · 2025</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card disco-card--toca varal__item" data-category="ep" style="--tilt: 4.6deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <button class="disco-card__capa" type="button" data-disco="3" data-cursor="tocar" aria-label="Tocar Fique o Tempo que Precisar na vitrola">
+                        <img src="img/capas/fique-o-tempo-que-precisar.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                        <span class="disco-card__play" aria-hidden="true">▶ Tocar na vitrola</span>
+                      </button>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Fique o Tempo que Precisar · 2025</h3>
+                      <p class="disco-card__meta">EP · 2025</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card disco-card--toca varal__item" data-category="album" style="--tilt: -3.5deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <button class="disco-card__capa" type="button" data-disco="4" data-cursor="tocar" aria-label="Tocar Nos Tornamos Estranhos na vitrola">
+                        <img src="img/capas/nos-tornamos-estranhos.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                        <span class="disco-card__play" aria-hidden="true">▶ Tocar na vitrola</span>
+                      </button>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Nos Tornamos Estranhos · 2025</h3>
+                      <p class="disco-card__meta">Álbum · 2025</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card disco-card--toca varal__item" data-category="album" style="--tilt: 2.9deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <button class="disco-card__capa" type="button" data-disco="5" data-cursor="tocar" aria-label="Tocar Para Nunca Nos Tornarmos Estranhos na vitrola">
+                        <img src="img/capas/para-nunca-nos-tornarmos-estranhos.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+                        <span class="disco-card__play" aria-hidden="true">▶ Tocar na vitrola</span>
+                      </button>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Para Nunca Nos Tornarmos Estranhos · 2024</h3>
+                      <p class="disco-card__meta">Álbum · 2024</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card varal__item" data-category="single" style="--tilt: -5.1deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <div class="disco-card__capa disco-card__capa--foto"><img src="img/capas/tres2.webp" alt="Capa de TRÊS2" width="600" height="600" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">TRÊS2 · 2024</h3>
+                      <p class="disco-card__meta">Single · 2024</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card varal__item" data-category="single" style="--tilt: 3.7deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <div class="disco-card__capa disco-card__capa--foto"><img src="img/capas/3am-pxt4-rasa.webp" alt="Capa de 3AM (PXT4 RASA)" width="600" height="600" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">3AM (PXT4 RASA) · 2023</h3>
+                      <p class="disco-card__meta">Single · 2023</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card varal__item" data-category="album" style="--tilt: -2.8deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <div class="disco-card__capa disco-card__capa--foto"><img src="img/capas/crush-deluxe.webp" alt="Capa de CRUSH (Deluxe)" width="600" height="600" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">CRUSH (Deluxe) · 2022</h3>
+                      <p class="disco-card__meta">Álbum · 2022</p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="disco-card varal__item" data-category="album" style="--tilt: 4.3deg;">
+                  <article class="varal__polaroid">
+                    <span class="varal__pregador" data-pregador aria-hidden="true"></span>
+                    <div class="varal__foto-slot">
+                      <div class="disco-card__capa disco-card__capa--foto"><img src="img/capas/songs-for-smoke-vol-1.webp" alt="Capa de Songs for Smoke, Vol. 1" width="600" height="600" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="disco-card__body">
+                      <h3 class="disco-card__title">Songs for Smoke, Vol. 1 · 2019</h3>
+                      <p class="disco-card__meta">Álbum · 2019</p>
+                    </div>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TURNÊ "BLOCO DOS APAIXONADOS" — ESTILO CARTAZ OFICIAL -->
+    <section class="section section--cafe turne" id="turne" aria-labelledby="turne-title">
+      <div class="rasgo rasgo--creme" aria-hidden="true"></div>
+      <!-- Guirlanda 3: emenda Discografia → Turnê -->
+      <div class="guirlanda guirlanda--c guirlanda--imagem" data-guirlanda aria-hidden="true">
+        <div class="guirlanda__inner">
+          <picture class="guirlanda__foto">
+            <source media="(max-width: 699px)" srcset="img/deco/guirlanda-folhas-estreita.webp" width="1000" height="186">
+            <img src="img/deco/guirlanda-folhas.webp" alt="" width="2000" height="371" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+
+      <div class="container turne__cartaz">
+        <header class="turne__topo" data-reveal-group>
+          <p class="turne__apresenta" data-reveal>SOTAM APRESENTA</p>
+          <h2 class="turne__titulo" id="turne-title" aria-label="Bloco dos Apaixonados" data-reveal>
+            <span class="turne__titulo-linha" aria-hidden="true"><em class="turne__swash">B</em>LOCO DOS</span>
+            <span class="turne__titulo-linha" aria-hidden="true"><em class="turne__swash">A</em>PAIXONADOS</span>
+          </h2>
+          <p class="turne__subtitulo" data-reveal>TURNÊ NACIONAL · 2026/2027</p>
+        </header>
+
+        <div class="turne__palco">
+          <figure class="turne__retrato" data-reveal>
+            <img
+              src="img/sotam-cartaz.webp"
+              alt="Sotam sentado numa cadeira, de terno cinza, com flores amarelas aos pés"
+              width="660"
+              height="588"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+          <ul class="tour-list" id="tour-list" aria-live="polite" aria-label="Datas da turnê Bloco dos Apaixonados" data-reveal-group>
+            <!-- Populated from TOUR_DATES array in script.js -->
+          </ul>
+        </div>
+
+        <div class="turne__cta-wrap" data-reveal>
+          <a
+            class="turne__cta"
+            href="https://www.instagram.com/afrosotam"
+            target="_blank"
+            rel="noopener"
+            data-magnetic
+            data-cursor="abrir"
+          >
+            Avisos de ingressos no Instagram <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="turne__rodape">
+        <div class="container turne__rodape-inner">
+          <p class="turne__realizacao">
+            <span>REALIZAÇÃO:</span> <strong>KZN RECORDS</strong>
+          </p>
+          <p class="turne__notice">Agenda ilustrativa. Datas e ingressos oficiais saem no Instagram <a href="https://www.instagram.com/afrosotam" target="_blank" rel="noopener">@afrosotam</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTATO -->
+    <section class="section section--laranja contato" id="contato" aria-labelledby="contato-title">
+      <div class="rasgo rasgo--cafe" aria-hidden="true"></div>
+      <div class="container contato__grid">
+        <div class="contato__intro" data-reveal-group>
+          <p class="eyebrow eyebrow--dark" data-reveal>BOOKING &amp; SHOWS · KZN RECORDS</p>
+          <h2 class="contato__title" id="contato-title" data-reveal>Leve o Sotam pra sua cidade</h2>
+          <div class="contato__bilhete" data-reveal>
+            <span class="contato__crepe" aria-hidden="true"></span>
+            <p class="contato__desc">
+              Festivais, casas de show e projetos especiais. Este fã-site é um projeto de portfólio: o formulário é uma demonstração e não envia nada. Para contratar de verdade, fale com a equipe pelo Instagram <a href="https://www.instagram.com/afrosotam" target="_blank" rel="noopener">@afrosotam</a>.
+            </p>
+          </div>
+          <div class="contato__meta" data-reveal>
+            <span>Selo <strong>KZN Records</strong></span>
+            <span>Base <strong>São Paulo · SP</strong></span>
+            <span>Formato <strong>Show ao vivo</strong></span>
+          </div>
+        </div>
+
+        <div class="contato__mesa">
+          <img class="contato__sol" src="img/girassol-b-caule.webp" alt="" width="640" height="1078" loading="lazy" decoding="async" aria-hidden="true">
+          <svg class="contato__carimbo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><path id="carimbo-arco" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <text font-size="19" letter-spacing="3.2"><textPath href="#carimbo-arco">BOOKING · KZN RECORDS · SÃO PAULO ·</textPath></text>
+            <text x="100" y="94" text-anchor="middle" font-size="22">TURNÊ</text>
+            <text x="100" y="120" text-anchor="middle" font-size="26">26/27</text>
+          </svg>
+        <div class="contato__card contato__ficha" data-reveal>
+          <span class="contato__crepe contato__crepe--esq" aria-hidden="true"></span>
+          <span class="contato__crepe contato__crepe--dir" aria-hidden="true"></span>
+          <div class="ficha__topo" aria-hidden="true">
+            <span class="ficha__titulo">Ficha de contratação</span>
+            <span class="ficha__num">Nº 0026 · Bloco dos Apaixonados</span>
+          </div>
+          <form class="booking-form" id="booking-form" novalidate>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label class="form-label" for="campo-nome">Nome completo *</label>
+                <input
+                  class="form-input"
+                  id="campo-nome"
+                  name="nome"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Seu nome ou produtora"
+                  required
+                  aria-describedby="erro-nome"
+                >
+                <span class="form-error" id="erro-nome" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="campo-email">E-mail *</label>
+                <input
+                  class="form-input"
+                  id="campo-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="voce@produtora.com.br"
+                  required
+                  aria-describedby="erro-email"
+                >
+                <span class="form-error" id="erro-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label class="form-label" for="campo-cidade">Cidade / UF *</label>
+                <input
+                  class="form-input"
+                  id="campo-cidade"
+                  name="cidade"
+                  type="text"
+                  placeholder="Ex.: São Paulo, SP"
+                  required
+                  aria-describedby="erro-cidade"
+                >
+                <span class="form-error" id="erro-cidade" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="campo-data">Data prevista *</label>
+                <input
+                  class="form-input"
+                  id="campo-data"
+                  name="data"
+                  type="date"
+                  required
+                  aria-describedby="erro-data"
+                >
+                <span class="form-error" id="erro-data" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="campo-mensagem">Mensagem e detalhes do evento *</label>
+              <textarea
+                class="form-input form-textarea"
+                id="campo-mensagem"
+                name="mensagem"
+                rows="4"
+                placeholder="Conte sobre a casa de show, capacidade estimada e formato do evento."
+                required
+                aria-describedby="erro-mensagem"
+              ></textarea>
+              <span class="form-error" id="erro-mensagem" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn ficha__enviar" type="submit" data-magnetic>
+                <span class="btn__text">Testar envio (demo)</span>
+              </button>
+              <span class="form-hint" id="form-prefill-hint" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="booking-success" id="booking-success" hidden aria-live="polite">
+            <div class="booking-success__icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3>Formulário de demonstração</h3>
+            <p>Nada foi enviado: este é um projeto de portfólio, não o site oficial do Sotam. Para levar a turnê à sua cidade, procure a equipe no Instagram <a href="https://www.instagram.com/afrosotam" target="_blank" rel="noopener">@afrosotam</a>.</p>
+            <button class="btn btn--orange" id="booking-reset" type="button" data-magnetic>
+              <span class="btn__text">Preencher de novo</span>
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="contato__faixa" aria-hidden="true">
+        <div class="contato__faixa-trilho">
+          <div class="contato__faixa-grupo">
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+          </div>
+          <div class="contato__faixa-grupo">
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+            <span>BOOKING ABERTO</span><i>·</i><span>TURNÊ 26/27</span><i>·</i>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. RODAPÉ -->
+  <footer class="site-footer" id="rodape">
+    <div class="rasgo rasgo--laranja" aria-hidden="true"></div>
+    <img class="site-footer__sol site-footer__sol--1" src="img/girassol-b-caule.webp" alt="" width="640" height="1078" loading="lazy" decoding="async" aria-hidden="true">
+    <img class="site-footer__sol site-footer__sol--2" src="img/girassol-a-caule.webp" alt="" width="640" height="703" loading="lazy" decoding="async" aria-hidden="true">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__assinatura">
+          <a class="site-footer__brand" href="#hero">Sotam</a>
+          <p class="site-footer__frase">Rap romântico brasileiro, de São Paulo pra estrada.</p>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Seções do site">
+          <p class="site-footer__tit">Navegar</p>
+          <ul>
+            <li><a href="#lancamento">Lançamento</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#trajetoria">Trajetória</a></li>
+            <li><a href="#discografia">Discografia</a></li>
+            <li><a href="#contato">Booking</a></li>
+          </ul>
+        </nav>
+
+        <nav class="site-footer__col site-footer__social" aria-label="Redes sociais e streaming">
+          <p class="site-footer__tit">Redes</p>
+          <ul>
+            <li><a href="https://www.instagram.com/afrosotam" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@Sotam" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://www.deezer.com/artist/14658753" target="_blank" rel="noopener noreferrer">Deezer</a></li>
+          </ul>
+        </nav>
+
+        <a class="site-footer__ingresso" href="#turne">
+          <span class="ingresso__corpo">
+            <span class="ingresso__topo">Turnê nacional · 2026/27</span>
+            <span class="ingresso__nome">Bloco dos Apaixonados</span>
+            <span class="ingresso__acao">Ver as datas <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="ingresso__canhoto" aria-hidden="true"><b>ADMIT</b><b>01</b></span>
+        </a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© 2026 Sotam · KZN Records</p>
+        <p class="site-footer__disclaimer">Fã-site conceitual, projeto de portfólio. Não é o site oficial.</p>
+        <a class="site-footer__topo" href="#hero">Voltar ao topo <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+</body>
+</html>
