@@ -469,6 +469,7 @@
     atualizarLayout = function (animarBalanco) {
       layoutCordoes();
       if (atualizarFasesBrisa) atualizarFasesBrisa();
+      if (window.__sotamRecalcularVentania) window.__sotamRecalcularVentania();
       if (animarBalanco && canAnimate && !prefersReducedMotion) {
         itens
           .filter((el) => !el.classList.contains('is-hidden'))
@@ -921,6 +922,7 @@
           if (!st.pol) return;
           const cl = st.item.classList;
           const ocupado =
+            secao.classList.contains('is-ventania') ||
             cl.contains('is-hidden') ||
             cl.contains('is-puxando') ||
             cl.contains('is-segurando') ||
@@ -1037,6 +1039,1205 @@
   }
 
   /* ------------------------------------------------------------------------
+     4. VENTANIA DO VARAL → TURNÊ → BOOKING + VIRADA 3D DE SHOWS
+     ------------------------------------------------------------------------ */
+  function initVentaniaVaralTurne(canAnimate, prefersReducedMotion) {
+    const mainEl = document.getElementById('conteudo') || document.body;
+    const secaoDisco = document.getElementById('discografia');
+    const secaoTurne = document.getElementById('turne');
+    const secaoContato = document.getElementById('contato');
+    const lista = document.getElementById('disco-grid');
+    const palco = document.getElementById('ventania-palco');
+    const ancoraTurne = document.getElementById('turne-carnaval-ancora');
+    const slotContato = document.getElementById('contato-polaroid-slot');
+    const introContato = secaoContato && secaoContato.querySelector('.contato__intro');
+    const titleContato = document.getElementById('contato-title');
+    const bilheteContato = secaoContato && secaoContato.querySelector('.contato__bilhete');
+    const carnavalWrap = document.getElementById('turne-polaroid-carnaval');
+    // Enquanto a polaroid está invisível (opacity 0), fica fora do Tab e dos leitores de tela
+    if (carnavalWrap) {
+      const sincronizaInert = () => {
+        const oculta = parseFloat(getComputedStyle(carnavalWrap).opacity) < 0.05;
+        if (oculta) carnavalWrap.setAttribute('inert', '');
+        else carnavalWrap.removeAttribute('inert');
+      };
+      sincronizaInert();
+      new MutationObserver(sincronizaInert).observe(carnavalWrap, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
+    const carnavalFlutua = carnavalWrap && carnavalWrap.querySelector('.turne-carnaval__flutua');
+    const flipper = document.getElementById('turne-carnaval-flipper');
+    const btnAudio = document.getElementById('turne-carnaval-btn');
+    const btnAudioVerso = document.getElementById('turne-carnaval-btn-verso');
+    const statusAudio = document.getElementById('turne-carnaval-status');
+    const statusAudioVerso = document.getElementById('turne-carnaval-status-verso');
+    if (!secaoDisco || !secaoTurne || !lista || !carnavalWrap) return;
+
+    const ehCelular = () => window.matchMedia('(max-width: 700px)').matches;
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+    // --- Dados das faces (capa do Carnaval + 6 fotos de shows com fallback automático) ---
+    const CAPA_CARNAVAL = {
+      src: 'img/capas/ate-o-proximo-carnaval-3.webp',
+      fallback: 'img/capas/ate-o-proximo-carnaval-3.webp',
+      alt: 'Capa de Até o Próximo Carnaval, Vol. 3 — boneco LEGO segurando uma margarida',
+      titulo: 'Até o Próximo Carnaval, Vol. 3 · 2026',
+      meta: 'Álbum · 2026'
+    };
+
+    const FALLBACKS_SHOW = [
+      'img/sotam-cartaz.webp',
+      'img/sotam-sobre.webp',
+      'img/capas/ate-o-proximo-carnaval-3.webp',
+      'img/capas/nos-tornamos-estranhos.webp'
+    ];
+
+    const SHOWS = [
+      {
+        src: 'img/shows/show-1.webp',
+        fallback: FALLBACKS_SHOW[0],
+        titulo: 'Audio Club · SP',
+        meta: 'Ao vivo · São Paulo',
+        alt: 'Sotam ao vivo no Audio Club em São Paulo'
+      },
+      {
+        src: 'img/shows/show-2.webp',
+        fallback: FALLBACKS_SHOW[1],
+        titulo: 'Circo Voador · RJ',
+        meta: 'Ao vivo · Rio de Janeiro',
+        alt: 'Sotam ao vivo no Circo Voador no Rio de Janeiro'
+      },
+      {
+        src: 'img/shows/show-3.webp',
+        fallback: FALLBACKS_SHOW[2],
+        titulo: 'Festival de Verão · BA',
+        meta: 'Ao vivo · Salvador',
+        alt: 'Sotam ao vivo no Festival de Verão na Bahia'
+      },
+      {
+        src: 'img/shows/show-4.webp',
+        fallback: FALLBACKS_SHOW[3],
+        titulo: 'Opinião · POA',
+        meta: 'Ao vivo · Porto Alegre',
+        alt: 'Sotam ao vivo no Opinião em Porto Alegre'
+      },
+      {
+        src: 'img/shows/show-5.webp',
+        fallback: FALLBACKS_SHOW[0],
+        titulo: 'Arena · BH',
+        meta: 'Ao vivo · Belo Horizonte',
+        alt: 'Sotam ao vivo na Arena em Belo Horizonte'
+      },
+      {
+        src: 'img/shows/show-6.webp',
+        fallback: FALLBACKS_SHOW[1],
+        titulo: 'Ópera de Arame · PR',
+        meta: 'Ao vivo · Curitiba',
+        alt: 'Sotam ao vivo na Ópera de Arame em Curitiba'
+      }
+    ];
+
+    const faceA = {
+      el: carnavalWrap.querySelector('.turne-carnaval__face--frente'),
+      img: document.getElementById('turne-carnaval-img-a'),
+      titulo: document.getElementById('turne-carnaval-titulo-a'),
+      meta: document.getElementById('turne-carnaval-meta-a'),
+      btn: btnAudio
+    };
+
+    const faceB = {
+      el: carnavalWrap.querySelector('.turne-carnaval__face--verso'),
+      img: document.getElementById('turne-carnaval-img-b'),
+      titulo: document.getElementById('turne-carnaval-titulo-b'),
+      meta: document.getElementById('turne-carnaval-meta-b'),
+      btn: btnAudioVerso
+    };
+
+    const urlsComErro = new Set();
+
+    function onImgShowError(e) {
+      const img = e.currentTarget;
+      const orig = img.dataset.origSrc;
+      if (orig) urlsComErro.add(orig);
+      if (img.dataset.fallbackUsado === '1') return;
+      img.dataset.fallbackUsado = '1';
+      if (img.dataset.fallback) {
+        img.src = img.dataset.fallback;
+      }
+    }
+
+    if (faceA.img) faceA.img.addEventListener('error', onImgShowError);
+    if (faceB.img) faceB.img.addEventListener('error', onImgShowError);
+
+    function aplicarSlide(face, slide) {
+      if (!face || !slide) return;
+      if (face.img) {
+        const usarFallback = urlsComErro.has(slide.src);
+        const alvoSrc = usarFallback ? slide.fallback : slide.src;
+        face.img.dataset.origSrc = slide.src;
+        face.img.dataset.fallback = slide.fallback;
+        face.img.dataset.fallbackUsado = usarFallback ? '1' : '0';
+        if (face.img.getAttribute('src') !== alvoSrc) {
+          face.img.src = alvoSrc;
+        }
+        face.img.alt = slide.alt || '';
+      }
+      if (face.titulo) face.titulo.textContent = slide.titulo;
+      if (face.meta) face.meta.textContent = slide.meta;
+    }
+
+    function atualizarA11yFaces(mostraB) {
+      if (faceA.el) faceA.el.setAttribute('aria-hidden', mostraB ? 'true' : 'false');
+      if (faceB.el) faceB.el.setAttribute('aria-hidden', mostraB ? 'false' : 'true');
+      if (faceA.btn) faceA.btn.tabIndex = mostraB ? -1 : 0;
+      if (faceB.btn) faceB.btn.tabIndex = mostraB ? 0 : -1;
+    }
+
+    // Face A começa com a capa do Carnaval; Face B já fica preparada com o 1º show
+    aplicarSlide(faceA, CAPA_CARNAVAL);
+    aplicarSlide(faceB, SHOWS[0]);
+    atualizarA11yFaces(false);
+
+    // --- Prévia de 30s de "Bloco dos Apaixonados" (funciona em qualquer posição e nas duas faces) ---
+    const botoesAudio = [btnAudio, btnAudioVerso].filter(Boolean);
+    const statusAudios = [statusAudio, statusAudioVerso].filter(Boolean);
+    if (botoesAudio.length) {
+      const FAIXA_BLOCO_ID = 3840458681;
+      const audio = new Audio();
+      audio.preload = 'none';
+      let urlPrevia = null;
+      let buscando = null;
+      let tocando = false;
+      let seqCb = 0;
+
+      function atualizarBotaoAudio(ativo, rotulo) {
+        tocando = ativo;
+        carnavalWrap.classList.toggle('is-tocando', ativo);
+        botoesAudio.forEach((b) => b.setAttribute('aria-pressed', ativo ? 'true' : 'false'));
+        const texto = rotulo || (ativo ? '❚❚ Bloco dos Apaixonados' : '▶ Bloco dos Apaixonados');
+        statusAudios.forEach((el) => { el.textContent = texto; });
+      }
+
+      function buscarJsonpDeezer(trackId) {
+        if (urlPrevia) return Promise.resolve(urlPrevia);
+        if (buscando) return buscando;
+        buscando = new Promise((resolve) => {
+          const cb = '__turne_bloco_' + (++seqCb) + '_' + Date.now();
+          const s = document.createElement('script');
+          let fim = false;
+          const encerrar = (u, atrasado) => {
+            if (fim) return;
+            fim = true;
+            buscando = null;
+            if (atrasado) window[cb] = () => { delete window[cb]; };
+            else delete window[cb];
+            s.remove();
+            if (u) urlPrevia = u;
+            resolve(u || null);
+          };
+          const timer = window.setTimeout(() => encerrar(null, true), 5500);
+          window[cb] = (data) => {
+            window.clearTimeout(timer);
+            encerrar(data && data.preview ? data.preview : null, false);
+          };
+          s.src = 'https://api.deezer.com/track/' + trackId + '?output=jsonp&callback=' + cb;
+          s.onerror = () => { window.clearTimeout(timer); encerrar(null, false); };
+          document.head.appendChild(s);
+        });
+        return buscando;
+      }
+
+      audio.addEventListener('ended', () => atualizarBotaoAudio(false));
+      audio.addEventListener('pause', () => {
+        if (tocando) atualizarBotaoAudio(false);
+      });
+
+      // Se o usuário der play na vitrola lá em cima, pausa esta prévia
+      const vitrolaPlay = document.getElementById('vitrola-play');
+      if (vitrolaPlay) {
+        vitrolaPlay.addEventListener('click', () => {
+          if (tocando) {
+            audio.pause();
+            atualizarBotaoAudio(false);
+          }
+        });
+      }
+
+      async function alternarAudio() {
+        if (tocando) {
+          audio.pause();
+          atualizarBotaoAudio(false);
+          return;
+        }
+        // Pausa a vitrola se estiver tocando para não sobrepor áudios
+        const vitrola = document.getElementById('vitrola');
+        if (vitrola && vitrola.classList.contains('is-playing') && vitrolaPlay) {
+          vitrolaPlay.click();
+        }
+        atualizarBotaoAudio(true, '… Carregando prévia');
+        const url = await buscarJsonpDeezer(FAIXA_BLOCO_ID);
+        if (!tocando) return;
+        if (!url) {
+          atualizarBotaoAudio(false, '▶ Ouvir na vitrola');
+          const gatilhoDisco = lista.querySelector('.disco-card__capa[data-disco="1"]');
+          if (gatilhoDisco) gatilhoDisco.click();
+          return;
+        }
+        if (audio.src !== url) audio.src = url;
+        try {
+          audio.currentTime = 0;
+          await audio.play();
+          atualizarBotaoAudio(true, '❚❚ Bloco dos Apaixonados');
+        } catch (err) {
+          atualizarBotaoAudio(false);
+        }
+      }
+
+      botoesAudio.forEach((b) => b.addEventListener('click', alternarAudio));
+    }
+
+    // --- Medição do ponto de pouso no Booking (#contato) — usada tanto no modo animado quanto no reduzido ---
+    function medirBooking(rMain, baseW, baseH) {
+      const celular = ehCelular();
+      const vw = window.innerWidth || rMain.width || 1200;
+
+      if (!secaoContato) {
+        return {
+          bookingLeft: 48,
+          bookingTop: 120,
+          bookingW: baseW,
+          bookingH: baseH,
+          bookingScale: 1,
+          bookingCX: 48 + baseW * 0.5,
+          bookingCY: 120 + baseH * 0.5
+        };
+      }
+
+      if (celular && slotContato) {
+        const bookingW = 110;
+        const bookingScale = bookingW / (baseW || 98);
+        const bookingH = baseH * bookingScale;
+        const alturaAlvo = Math.ceil(bookingH + 6);
+        if (Math.abs((slotContato.offsetHeight || 0) - alturaAlvo) > 3) {
+          slotContato.style.height = alturaAlvo + 'px';
+        }
+        const rSlot = slotContato.getBoundingClientRect();
+        const bookingLeft = Math.max(8, rSlot.left - rMain.left);
+        const bookingTop = rSlot.top - rMain.top;
+        return {
+          bookingLeft,
+          bookingTop,
+          bookingW,
+          bookingH,
+          bookingScale,
+          bookingCX: bookingLeft + bookingW * 0.5,
+          bookingCY: bookingTop + bookingH * 0.5
+        };
+      }
+
+      const rContato = secaoContato.getBoundingClientRect();
+      const rIntro = introContato ? introContato.getBoundingClientRect() : rContato;
+      const introLeft = Math.max(0, rIntro.left - rMain.left);
+
+      const maxColW = Math.max(118, introLeft - 38);
+      const bookingW = Math.min(baseW, maxColW);
+      const bookingScale = bookingW / (baseW || 190);
+      const bookingH = baseH * bookingScale;
+
+      const idealLeft = vw * 0.055;
+      const maxLeft = Math.max(14, introLeft - bookingW - 22);
+      const bookingLeft = Math.max(14, Math.min(idealLeft, maxLeft));
+
+      const contatoTop = rContato.top - rMain.top;
+      const contatoBottom = rContato.bottom - rMain.top;
+      // offsetTop em relação a .contato__intro ignora qualquer transform de reveal (y: 40)
+      const titleTop = (rIntro.top - rMain.top) + (titleContato ? titleContato.offsetTop : 28);
+      const titleH = titleContato ? titleContato.offsetHeight : 140;
+      const bilheteTop = (rIntro.top - rMain.top) + (bilheteContato ? bilheteContato.offsetTop : titleH + 24);
+      const alvoTop = titleTop + Math.min(28, Math.max(10, (bilheteTop - titleTop) * 0.14));
+
+      const minTop = contatoTop + 60;
+      const maxTop = Math.max(minTop, contatoBottom - bookingH - 76);
+      const bookingTop = Math.max(minTop, Math.min(alvoTop, maxTop));
+
+      return {
+        bookingLeft,
+        bookingTop,
+        bookingW,
+        bookingH,
+        bookingScale,
+        bookingCX: bookingLeft + bookingW * 0.5,
+        bookingCY: bookingTop + bookingH * 0.5
+      };
+    }
+
+    // --- Modo prefers-reduced-motion: sem descida animada nem virada 3D; parada no Booking com fade suave a cada ~5s ---
+    if (!canAnimate || prefersReducedMotion || !palco) {
+      carnavalWrap.classList.add('is-interativa', 'is-no-booking');
+      carnavalWrap.style.opacity = '1';
+
+      function posicionarParadaNoBooking() {
+        const rMain = mainEl.getBoundingClientRect();
+        const baseW = carnavalWrap.offsetWidth || (ehCelular() ? 98 : 190);
+        const baseH = carnavalWrap.offsetHeight || Math.round(baseW * 1.38);
+        const bk = medirBooking(rMain, baseW, baseH);
+        const tx = bk.bookingCX - baseW * 0.5;
+        const ty = bk.bookingCY - baseH * 0.5;
+        carnavalWrap.style.transform =
+          'translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0) rotate(-6deg) scale(' + bk.bookingScale.toFixed(3) + ')';
+      }
+
+      posicionarParadaNoBooking();
+      let rmResizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (rmResizeTimer) window.clearTimeout(rmResizeTimer);
+        rmResizeTimer = window.setTimeout(posicionarParadaNoBooking, 120);
+      });
+      window.addEventListener('load', posicionarParadaNoBooking, { once: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(posicionarParadaNoBooking);
+      }
+
+      // Fade discreto entre capa e shows a cada ~5s, pausando fora da tela, em hover ou aba oculta
+      const slidesReduz = [CAPA_CARNAVAL].concat(SHOWS);
+      let idxReduz = 0;
+      let timerReduz = null;
+      let visivelReduz = true;
+      let hoverReduz = false;
+
+      function atualizarTimerReduz() {
+        if (timerReduz) {
+          window.clearInterval(timerReduz);
+          timerReduz = null;
+        }
+        if (!visivelReduz || document.hidden || hoverReduz) return;
+        timerReduz = window.setInterval(() => {
+          idxReduz = (idxReduz + 1) % slidesReduz.length;
+          const proximo = slidesReduz[idxReduz];
+          if (faceA.el && typeof faceA.el.animate === 'function') {
+            const out = faceA.el.animate([{ opacity: 1 }, { opacity: 0.2 }], { duration: 240, easing: 'ease-out' });
+            out.onfinish = () => {
+              aplicarSlide(faceA, proximo);
+              faceA.el.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-in' });
+            };
+          } else {
+            aplicarSlide(faceA, proximo);
+          }
+        }, 5000);
+      }
+
+      if (secaoContato && 'IntersectionObserver' in window) {
+        new IntersectionObserver(
+          (entries) => {
+            const ent = entries[entries.length - 1];
+            if (!ent) return;
+            visivelReduz = ent.isIntersecting;
+            atualizarTimerReduz();
+          },
+          { rootMargin: '40px 0px', threshold: 0.05 }
+        ).observe(secaoContato);
+      }
+      carnavalWrap.addEventListener('pointerenter', () => { hoverReduz = true; atualizarTimerReduz(); });
+      carnavalWrap.addEventListener('pointerleave', () => { hoverReduz = false; atualizarTimerReduz(); });
+      carnavalWrap.addEventListener('focusin', () => { hoverReduz = true; atualizarTimerReduz(); });
+      carnavalWrap.addEventListener('focusout', () => { hoverReduz = false; atualizarTimerReduz(); });
+      document.addEventListener('visibilitychange', atualizarTimerReduz);
+      atualizarTimerReduz();
+      return;
+    }
+
+    const ScrollTrigger = window.ScrollTrigger;
+    const itens = Array.from(lista.querySelectorAll('.varal__item'));
+    const itemCarnaval =
+      itens.find((el) => el.querySelector('[data-disco="1"]')) || itens[1] || itens[0];
+
+    // 1. Linhas sutis de corrente de ar (SVG)
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svgFitas = document.createElementNS(svgNS, 'svg');
+    svgFitas.setAttribute('class', 'ventania-fitas');
+    svgFitas.setAttribute('viewBox', '0 0 1440 1180');
+    svgFitas.setAttribute('preserveAspectRatio', 'none');
+    const D_FITAS = [
+      { d: 'M -80 180 C 280 95, 620 270, 1040 155 C 1260 95, 1410 165, 1560 120', clara: false, ini: 0.02, fim: 0.62 },
+      { d: 'M -60 410 C 260 340, 540 520, 890 430 C 1180 355, 1360 450, 1540 390', clara: true,  ini: 0.08, fim: 0.72 },
+      { d: 'M 460 250 C 560 430, 340 640, 185 790 C 115 860, 155 955, 250 980',  clara: true,  ini: 0.16, fim: 0.88 }
+    ];
+    const fitas = D_FITAS.map((cfg) => {
+      const p = document.createElementNS(svgNS, 'path');
+      p.setAttribute('d', cfg.d);
+      p.setAttribute('class', 'ventania-fita' + (cfg.clara ? ' ventania-fita--clara' : ''));
+      svgFitas.appendChild(p);
+      return { el: p, len: 1800, ini: cfg.ini, fim: cfg.fim };
+    });
+    palco.appendChild(svgFitas);
+
+    // 2. Clones das outras polaroids do varal (todas exceto Até o Próximo Carnaval, Vol. 3)
+    const outros = itens
+      .map((item, idx) => {
+        if (item === itemCarnaval) return null;
+        const polOrig = item.querySelector('.varal__polaroid');
+        if (!polOrig) return null;
+
+        const clone = document.createElement('div');
+        clone.className = 'ventania-clone';
+        const slotOrig = polOrig.querySelector('.varal__foto-slot');
+        const bodyOrig = polOrig.querySelector('.disco-card__body');
+        const imgOrig = slotOrig && slotOrig.querySelector('img');
+
+        clone.innerHTML =
+          '<div class="varal__foto-slot"><div class="disco-card__capa">' +
+          (imgOrig ? '<img src="' + imgOrig.getAttribute('src') + '" alt="" decoding="async">' : '') +
+          '</div></div>' +
+          (bodyOrig ? bodyOrig.outerHTML : '');
+
+        palco.appendChild(clone);
+        return {
+          item,
+          idx,
+          clone,
+          pregador: item.querySelector('[data-pregador] > *'),
+          visivel: true,
+          x: 0,
+          y: 0,
+          w: 200,
+          tilt: lerTiltBase(item),
+          col: idx % 5,
+          row: Math.floor(idx / 5)
+        };
+      })
+      .filter(Boolean);
+
+    const pregadorCarnaval = itemCarnaval && itemCarnaval.querySelector('[data-pregador] > *');
+    const ramoDisco = secaoDisco.querySelector('.ramo-canto__comp');
+
+    // 3. Partículas da rajada: girassóis inteiros, sementes, folhas e pétalas
+    const SEMENTES = [
+      'img/deco/semente-1.webp',
+      'img/deco/semente-2.webp',
+      'img/deco/semente-3.webp',
+      'img/deco/semente-4.webp',
+      'img/deco/semente-5.webp',
+      'img/deco/semente-6.webp'
+    ];
+    const FOLHAS = [
+      'img/deco/folha-1.webp',
+      'img/deco/folha-2.webp',
+      'img/deco/folha-3.webp'
+    ];
+    const GIRASSOIS = ['img/girassol-a.webp', 'img/girassol-b.webp'];
+
+    const RECEITA_PARTICULAS = [
+      // Girassóis inteiros levados pela ventania
+      { tipo: 'girassol', fx: -0.04, yOff: -590, dx: 1180, dy: 210, tam: 96,  ini: 0.03, dur: 0.68, rot: 340,  onda: 44, mob: true  },
+      { tipo: 'girassol', fx: 0.14,  yOff: -320, dx: 1080, dy: 290, tam: 76,  ini: 0.10, dur: 0.66, rot: -310, onda: 36, mob: true  },
+      { tipo: 'girassol', fx: 0.34,  yOff: -520, dx: 980,  dy: 165, tam: 108, ini: 0.16, dur: 0.68, rot: 280,  onda: 50, mob: false },
+      { tipo: 'girassol', fx: 0.24,  yOff: -240, dx: -210, dy: 430, tam: 68,  ini: 0.22, dur: 0.66, rot: -250, onda: 30, mob: true  },
+      { tipo: 'girassol', fx: 0.56,  yOff: -410, dx: 860,  dy: 250, tam: 82,  ini: 0.20, dur: 0.64, rot: 300,  onda: 38, mob: false },
+
+      // Sementes rápidas na corrente de vento
+      { tipo: 'semente', fx: 0.02, yOff: -640, dx: 1120, dy: 140, tam: 30, ini: 0.00, dur: 0.54, rot: 420,  onda: 26, mob: true  },
+      { tipo: 'semente', fx: 0.18, yOff: -470, dx: 1050, dy: 220, tam: 26, ini: 0.06, dur: 0.56, rot: -380, onda: 32, mob: true  },
+      { tipo: 'semente', fx: 0.30, yOff: -340, dx: -230, dy: 470, tam: 32, ini: 0.14, dur: 0.64, rot: 310,  onda: 24, mob: true  },
+      { tipo: 'semente', fx: 0.44, yOff: -580, dx: 960,  dy: 190, tam: 28, ini: 0.11, dur: 0.55, rot: -440, onda: 28, mob: false },
+      { tipo: 'semente', fx: 0.10, yOff: -210, dx: 980,  dy: 280, tam: 34, ini: 0.18, dur: 0.58, rot: 360,  onda: 34, mob: false },
+      { tipo: 'semente', fx: 0.62, yOff: -490, dx: 820,  dy: 210, tam: 25, ini: 0.15, dur: 0.52, rot: -350, onda: 22, mob: false },
+      { tipo: 'semente', fx: 0.26, yOff: -150, dx: -160, dy: 380, tam: 29, ini: 0.28, dur: 0.62, rot: 290,  onda: 20, mob: true  },
+      { tipo: 'semente', fx: 0.50, yOff: -290, dx: 900,  dy: 260, tam: 31, ini: 0.22, dur: 0.56, rot: -390, onda: 30, mob: false },
+
+      // Folhas verdes girando em 3D
+      { tipo: 'folha', fx: 0.05, yOff: -510, dx: 1060, dy: 240, tam: 46, ini: 0.04, dur: 0.62, rot: 290,  onda: 40, mob: true  },
+      { tipo: 'folha', fx: 0.28, yOff: -390, dx: -210, dy: 490, tam: 40, ini: 0.16, dur: 0.68, rot: -260, onda: 28, mob: true  },
+      { tipo: 'folha', fx: 0.48, yOff: -610, dx: 920,  dy: 200, tam: 50, ini: 0.12, dur: 0.60, rot: 330,  onda: 36, mob: false },
+      { tipo: 'folha', fx: 0.16, yOff: -180, dx: 940,  dy: 310, tam: 42, ini: 0.24, dur: 0.60, rot: -310, onda: 32, mob: false },
+
+      // Pétalas douradas dançando na brisa
+      { tipo: 'petala', fx: -0.02, yOff: -560, dx: 1140, dy: 180, tam: 44, ini: 0.01, dur: 0.60, rot: 360,  onda: 46, mob: true  },
+      { tipo: 'petala', fx: 0.12,  yOff: -430, dx: 1020, dy: 260, tam: 38, ini: 0.07, dur: 0.62, rot: -340, onda: 42, mob: true  },
+      { tipo: 'petala', fx: 0.25,  yOff: -460, dx: -185, dy: 560, tam: 42, ini: 0.12, dur: 0.72, rot: 280,  onda: 34, mob: true  },
+      { tipo: 'petala', fx: 0.33,  yOff: -350, dx: -245, dy: 510, tam: 34, ini: 0.20, dur: 0.70, rot: -300, onda: 30, mob: true  },
+      { tipo: 'petala', fx: 0.40,  yOff: -540, dx: 960,  dy: 215, tam: 48, ini: 0.09, dur: 0.58, rot: 390,  onda: 44, mob: false },
+      { tipo: 'petala', fx: 0.58,  yOff: -360, dx: 880,  dy: 275, tam: 36, ini: 0.17, dur: 0.60, rot: -320, onda: 38, mob: false },
+      { tipo: 'petala', fx: 0.20,  yOff: -260, dx: -130, dy: 430, tam: 40, ini: 0.26, dur: 0.68, rot: 250,  onda: 26, mob: false },
+      { tipo: 'petala', fx: 0.70,  yOff: -500, dx: 760,  dy: 230, tam: 44, ini: 0.14, dur: 0.56, rot: -360, onda: 36, mob: false }
+    ];
+
+    const particulas = RECEITA_PARTICULAS.map((cfg, i) => {
+      const el = document.createElement('span');
+      el.className = 'ventania-part ventania-part--' + cfg.tipo;
+      el.style.width = cfg.tam + 'px';
+      if (cfg.tipo === 'girassol') {
+        el.innerHTML = '<img src="' + GIRASSOIS[i % GIRASSOIS.length] + '" alt="" decoding="async">';
+      } else if (cfg.tipo === 'semente') {
+        el.innerHTML = '<img src="' + SEMENTES[i % SEMENTES.length] + '" alt="" decoding="async">';
+      } else if (cfg.tipo === 'folha') {
+        el.innerHTML = '<img src="' + FOLHAS[i % FOLHAS.length] + '" alt="" decoding="async">';
+      } else {
+        el.innerHTML = svgPetala(200 + i);
+      }
+      palco.appendChild(el);
+      return Object.assign({ el, idx: i }, cfg);
+    });
+
+    // --- Controle da virada 3D no Booking (rotateY 180° a cada ~2,8s, reversível ao subir) ---
+    let noBooking = false;
+    let bookingVisivel = false;
+    let emHover = false;
+    let emFoco = false;
+    let passoFlip = 0;
+    let indiceShow = 0;
+    let timerFlip = null;
+    let timerPrepara = null;
+    let timerNormaliza = null;
+
+    function limparTimersFlip() {
+      if (timerFlip) { window.clearTimeout(timerFlip); timerFlip = null; }
+      if (timerPrepara) { window.clearTimeout(timerPrepara); timerPrepara = null; }
+      if (timerNormaliza) { window.clearTimeout(timerNormaliza); timerNormaliza = null; }
+    }
+
+    function normalizarParaCapa(instantaneo) {
+      limparTimersFlip();
+      passoFlip = 0;
+      indiceShow = 0;
+      aplicarSlide(faceA, CAPA_CARNAVAL);
+      aplicarSlide(faceB, SHOWS[0]);
+      atualizarA11yFaces(false);
+      if (flipper) {
+        if (instantaneo) {
+          flipper.style.transition = 'none';
+          flipper.style.transform = 'rotateY(0deg)';
+          void flipper.offsetWidth;
+          flipper.style.transition = '';
+        } else {
+          flipper.style.transform = 'rotateY(0deg)';
+        }
+      }
+    }
+
+    function agendarProximaVirada() {
+      if (timerFlip) { window.clearTimeout(timerFlip); timerFlip = null; }
+      if (!noBooking || !bookingVisivel || document.hidden || emHover || emFoco || !flipper) return;
+      timerFlip = window.setTimeout(executarVirada, 2800);
+    }
+
+    function executarVirada() {
+      timerFlip = null;
+      if (!noBooking || !bookingVisivel || document.hidden || emHover || emFoco || !flipper) return;
+
+      passoFlip += 1;
+      const mostraB = passoFlip % 2 === 1;
+      flipper.style.transform = 'rotateY(' + (passoFlip * 180) + 'deg)';
+      atualizarA11yFaces(mostraB);
+
+      indiceShow = (indiceShow + 1) % SHOWS.length;
+      const slideProximo = SHOWS[indiceShow];
+      const faceOculta = mostraB ? faceA : faceB;
+
+      // Atualiza a face escondida só depois da rotação completar, enquanto está invisível
+      if (timerPrepara) window.clearTimeout(timerPrepara);
+      timerPrepara = window.setTimeout(() => {
+        timerPrepara = null;
+        if (!noBooking) return;
+        aplicarSlide(faceOculta, slideProximo);
+      }, 940);
+
+      agendarProximaVirada();
+    }
+
+    function entrarNoBooking() {
+      if (noBooking) return;
+      noBooking = true;
+      if (timerNormaliza) {
+        window.clearTimeout(timerNormaliza);
+        timerNormaliza = null;
+      }
+      // Garante que a face oculta já tenha o 1º show pronto para a 1ª virada
+      indiceShow = 0;
+      const mostraB = passoFlip % 2 === 1;
+      aplicarSlide(mostraB ? faceA : faceB, SHOWS[0]);
+      agendarProximaVirada();
+    }
+
+    function sairDoBooking() {
+      if (!noBooking) return;
+      noBooking = false;
+      limparTimersFlip();
+
+      if (passoFlip === 0 || !flipper) {
+        aplicarSlide(faceA, CAPA_CARNAVAL);
+        aplicarSlide(faceB, SHOWS[0]);
+        indiceShow = 0;
+        atualizarA11yFaces(false);
+        return;
+      }
+
+      // Gira 180° de volta para mostrar a capa do Carnaval na face que está escondida agora
+      const mostraBAtual = passoFlip % 2 === 1;
+      const faceAlvoCapa = mostraBAtual ? faceA : faceB;
+      aplicarSlide(faceAlvoCapa, CAPA_CARNAVAL);
+
+      passoFlip -= 1;
+      const mostraBApos = passoFlip % 2 === 1;
+      flipper.style.transform = 'rotateY(' + (passoFlip * 180) + 'deg)';
+      atualizarA11yFaces(mostraBApos);
+
+      // Após concluir a volta, normaliza para 0° (visualmente idêntico) e prepara Face B com show-1
+      timerNormaliza = window.setTimeout(() => {
+        timerNormaliza = null;
+        if (!noBooking) normalizarParaCapa(true);
+      }, 940);
+    }
+
+    // --- Medição exata das posições no varal, na Turnê, no corredor esquerdo e no Booking ---
+    let med = {
+      palcoW: 1200,
+      origX: 260,
+      origY: 0,
+      origW: 200,
+      origH: 268,
+      origTilt: 3.1,
+      turneX: 48,
+      turneY: 500,
+      baseW: 196,
+      baseH: 262,
+      turneCX: 146,
+      turneCY: 631,
+      midCX: 90,
+      midScale: 1,
+      bookingLeft: 72,
+      bookingTop: 1400,
+      bookingW: 196,
+      bookingH: 262,
+      bookingScale: 1,
+      bookingCX: 170,
+      bookingCY: 1531
+    };
+
+    function medir() {
+      const rMain = mainEl.getBoundingClientRect();
+      const rTurne = secaoTurne.getBoundingClientRect();
+      const palcoW = secaoTurne.clientWidth || window.innerWidth || 1200;
+      const celular = ehCelular();
+
+      const baseW = carnavalWrap.offsetWidth || (celular ? 98 : 190);
+      const baseH = carnavalWrap.offsetHeight || Math.round(baseW * 1.38);
+
+      // Posição de pouso no canto superior esquerdo da Turnê (via âncora invisível imune a transform)
+      let turneX = rTurne.left - rMain.left + 48;
+      let turneY = rTurne.top - rMain.top + 110;
+      if (ancoraTurne) {
+        const rAnc = ancoraTurne.getBoundingClientRect();
+        turneX = rAnc.left - rMain.left;
+        turneY = rAnc.top - rMain.top;
+      }
+      const turneCX = turneX + baseW * 0.5;
+      const turneCY = turneY + baseH * 0.5;
+
+      // Posição inicial no varal (#discografia) em coordenadas relativas a <main>
+      let origX = rTurne.left - rMain.left + palcoW * 0.26;
+      let origY = rTurne.top - rMain.top - 520;
+      let origW = baseW;
+      let origH = baseH;
+      let origTilt = 3.1;
+
+      if (itemCarnaval && !itemCarnaval.classList.contains('is-hidden')) {
+        const pol = itemCarnaval.querySelector('.varal__polaroid');
+        const rItem = itemCarnaval.getBoundingClientRect();
+        if (pol && rItem.width > 0) {
+          origW = pol.offsetWidth || rItem.width;
+          origH = pol.offsetHeight || Math.round(origW * 1.38);
+          origX = rItem.left - rMain.left + pol.offsetLeft;
+          origY = rItem.top - rMain.top + pol.offsetTop;
+          origTilt = lerTiltBase(itemCarnaval);
+        }
+      }
+
+      // Posição de pouso no Booking (#contato)
+      const bk = medirBooking(rMain, baseW, baseH);
+
+      // Corredor livre à esquerda das datas, foto central e CTA da Turnê
+      let midScale = 1;
+      let midCX = bk.bookingCX;
+      if (celular) {
+        midScale = 0.72;
+        midCX = 8 + (baseW * midScale) * 0.5;
+      } else {
+        let minBloqueioX = Infinity;
+        secaoTurne
+          .querySelectorAll('.tour-item--esq .tour-item__city, .tour-item--esq .tour-item__day, .tour-item--esq .tour-item__month, .turne__retrato, .turne__cta')
+          .forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.width > 0) {
+              const xRel = r.left - rMain.left;
+              if (xRel < minBloqueioX) minBloqueioX = xRel;
+            }
+          });
+
+        if (Number.isFinite(minBloqueioX) && minBloqueioX > 40) {
+          const corredorW = Math.max(76, minBloqueioX - 18);
+          midScale = Math.max(0.62, Math.min(1, (corredorW - 14) / (baseW || 180)));
+          const midW = baseW * midScale;
+          const midLeft = Math.max(12, Math.min(bk.bookingLeft, minBloqueioX - midW - 18));
+          midCX = midLeft + midW * 0.5;
+        }
+      }
+
+      // Mede cada uma das outras 9 polaroids visíveis no varal (relativo a #turne, pois .ventania-palco está em #turne)
+      const cols = window.innerWidth < 700 ? 2 : 5;
+      let visIdx = 0;
+      outros.forEach((o) => {
+        const oculto = o.item.classList.contains('is-hidden');
+        o.visivel = !oculto;
+        if (oculto) {
+          o.clone.style.opacity = '0';
+          return;
+        }
+        const pol = o.item.querySelector('.varal__polaroid');
+        const rItem = o.item.getBoundingClientRect();
+        o.w = (pol && pol.offsetWidth) || rItem.width || 190;
+        o.x = rItem.left - rTurne.left + (pol ? pol.offsetLeft : 0);
+        o.y = rItem.top - rTurne.top + (pol ? pol.offsetTop : 0);
+        o.tilt = lerTiltBase(o.item);
+        o.col = visIdx % cols;
+        o.row = Math.floor(visIdx / cols);
+        o.clone.style.width = o.w.toFixed(1) + 'px';
+        visIdx++;
+      });
+
+      fitas.forEach((f) => {
+        try {
+          const l = f.el.getTotalLength();
+          if (l > 0) {
+            f.len = l;
+            f.el.style.strokeDasharray = (l * 0.34).toFixed(1) + ' ' + (l * 1.2).toFixed(1);
+          }
+        } catch (err) { /* ignore */ }
+      });
+
+      med = Object.assign(
+        { palcoW, origX, origY, origW, origH, origTilt, turneX, turneY, baseW, baseH, turneCX, turneCY, midCX, midScale },
+        bk
+      );
+    }
+
+    // --- Renderização quadro a quadro das duas fases (Varal → Turnê e Turnê → Booking) ---
+    let progressoVentania = 0;
+    let progressoDescida = 0;
+    let ventaniaAtiva = false;
+    let filtroEmTransicao = false;
+
+    function resetarVentania() {
+      if (!ventaniaAtiva) return;
+      ventaniaAtiva = false;
+      secaoDisco.classList.remove('is-ventania');
+      palco.style.visibility = 'hidden';
+      carnavalWrap.style.opacity = '0';
+      carnavalWrap.classList.remove('is-interativa', 'is-no-booking');
+      noBooking = false;
+      normalizarParaCapa(true);
+      outros.forEach((o) => {
+        o.clone.style.opacity = '0';
+        if (o.pregador) o.pregador.style.transform = '';
+      });
+      if (pregadorCarnaval) pregadorCarnaval.style.transform = '';
+      if (ramoDisco) ramoDisco.style.transform = '';
+      secaoDisco.querySelectorAll('.varal-cordao').forEach((c) => { c.style.transform = ''; });
+    }
+
+    function aplicarEfeitosVentania(p, celular) {
+      // Força da rajada no varal (sobe rápido e acalma no fim)
+      const rajada = Math.sin(clamp01(p / 0.82) * Math.PI);
+
+      if (ramoDisco) {
+        ramoDisco.style.transform =
+          'translate3d(' + (rajada * 18).toFixed(1) + 'px, ' + (rajada * -6).toFixed(1) + 'px, 0) rotate(' + (rajada * 11).toFixed(2) + 'deg)';
+      }
+      const cordoes = secaoDisco.querySelectorAll('.varal-cordao');
+      cordoes.forEach((cordao, cIdx) => {
+        const bal = rajada * (-2.8 - (cIdx % 2) * 0.9) + Math.sin(p * 18 + cIdx) * rajada * 1.1;
+        cordao.style.transformOrigin = '50% 0%';
+        cordao.style.transform = 'rotate(' + bal.toFixed(2) + 'deg)';
+      });
+
+      if (pregadorCarnaval) {
+        const chuteC = Math.sin(clamp01(p / 0.42) * Math.PI * 2.5) * (1 - clamp01(p / 0.55)) * 18;
+        pregadorCarnaval.style.transform = 'rotate(' + chuteC.toFixed(1) + 'deg)';
+      }
+
+      // 1. Linhas de vento (SVG)
+      fitas.forEach((f) => {
+        const fp = clamp01((p - f.ini) / (f.fim - f.ini));
+        if (fp <= 0 || fp >= 1) {
+          f.el.style.opacity = '0';
+          return;
+        }
+        const op = Math.sin(fp * Math.PI) * 0.85;
+        f.el.style.opacity = op.toFixed(3);
+        f.el.style.strokeDashoffset = ((0.35 - fp * 1.25) * f.len).toFixed(1);
+      });
+
+      // 2. Outras 9 polaroids sopradas pelo vento em 3D
+      const alcanceX = celular ? 430 : Math.max(680, med.palcoW * 0.68);
+      outros.forEach((o) => {
+        if (!o.visivel) return;
+        const atraso = o.col * 0.045 + o.row * 0.038;
+        const dur = 0.52;
+        const lp = clamp01((p - atraso) / dur);
+
+        if (o.pregador) {
+          const chute = lp > 0 ? Math.sin(lp * Math.PI * 2.4) * (1 - lp) * (o.idx % 2 === 0 ? -19 : 19) : 0;
+          o.pregador.style.transform = chute ? 'rotate(' + chute.toFixed(1) + 'deg)' : '';
+        }
+
+        if (lp >= 0.995) {
+          o.clone.style.opacity = '0';
+          return;
+        }
+
+        const acc = lp * lp * (0.58 + 0.42 * lp);
+        const dirV = (o.idx % 4) - 1.35;
+        const dx = (alcanceX + o.col * 90 + (o.idx % 3) * 75) * acc;
+        const dy = (-85 * Math.sin(lp * Math.PI * 0.7) + dirV * 78 * lp + 135 * lp * lp);
+        const dz = Math.sin(lp * Math.PI) * (95 + (o.idx % 3) * 48);
+        const rx = (o.idx % 2 === 0 ? 1 : -1) * (72 + (o.idx % 3) * 26) * acc;
+        const ry = (o.idx % 3 === 0 ? -1 : 1) * (96 + (o.idx % 4) * 22) * acc;
+        const rz = o.tilt + (o.idx % 2 === 0 ? 52 : -46) * acc;
+        const op = lp < 0.56 ? 1 : clamp01(1 - (lp - 0.56) / 0.43);
+
+        o.clone.style.opacity = op.toFixed(3);
+        o.clone.style.transform =
+          'translate3d(' + (o.x + dx).toFixed(1) + 'px, ' + (o.y + dy).toFixed(1) + 'px, ' + dz.toFixed(1) + 'px) ' +
+          'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg)';
+      });
+
+      // 3. Pétalas, sementes, folhas e girassóis voando
+      const escalaMob = celular ? 0.55 : 1;
+      particulas.forEach((pt) => {
+        if (celular && !pt.mob) {
+          pt.el.style.opacity = '0';
+          return;
+        }
+        const lp = clamp01((p - pt.ini) / pt.dur);
+        if (lp <= 0 || lp >= 1) {
+          pt.el.style.opacity = '0';
+          return;
+        }
+        const x0 = pt.fx * med.palcoW;
+        const y0 = pt.yOff * (celular ? 0.72 : 1);
+        const curX = x0 + pt.dx * escalaMob * lp;
+        const curY = y0 + pt.dy * escalaMob * lp + Math.sin(lp * Math.PI * 2.6 + pt.idx) * pt.onda * escalaMob;
+        const curZ = Math.sin(lp * Math.PI) * (60 + (pt.idx % 4) * 32);
+        const giroZ = pt.rot * lp;
+        const giroX = pt.tipo === 'girassol' ? Math.sin(lp * Math.PI * 2) * 28 : pt.rot * 0.65 * lp;
+        const giroY = pt.tipo === 'girassol' ? Math.cos(lp * Math.PI * 2) * 32 : pt.rot * 0.8 * lp;
+        const op = lp < 0.14 ? lp / 0.14 : lp > 0.78 ? (1 - lp) / 0.22 : 1;
+
+        pt.el.style.opacity = clamp01(op).toFixed(3);
+        pt.el.style.transform =
+          'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, ' + curZ.toFixed(1) + 'px) ' +
+          'rotateX(' + giroX.toFixed(1) + 'deg) rotateY(' + giroY.toFixed(1) + 'deg) rotateZ(' + giroZ.toFixed(1) + 'deg)';
+      });
+    }
+
+    function aplicarPolaroid() {
+      const p1 = filtroEmTransicao ? 0 : progressoVentania;
+      const p2 = filtroEmTransicao ? 0 : progressoDescida;
+      const celular = ehCelular();
+
+      if (p1 <= 0.006 && p2 <= 0.001) {
+        resetarVentania();
+        return;
+      }
+
+      if (!ventaniaAtiva) {
+        medir();
+        ventaniaAtiva = true;
+        secaoDisco.classList.add('is-ventania');
+        palco.style.visibility = 'visible';
+        carnavalWrap.style.opacity = '1';
+      }
+
+      aplicarEfeitosVentania(p1, celular);
+
+      carnavalWrap.classList.toggle('is-interativa', p1 >= 0.78 || p2 > 0);
+      carnavalWrap.classList.toggle('is-no-booking', p2 >= 0.90);
+
+      // Ângulo pousado no canto da Turnê
+      const rotZTurne = celular ? 13 : 24;
+      const rotYTurne = celular ? 12 : 16;
+      const rotXTurne = celular ? 5 : 7;
+
+      let curCX;
+      let curCY;
+      let dz;
+      let sc;
+      let rx;
+      let ry;
+      let rz;
+
+      if (p2 <= 0.001) {
+        // FASE 1: Varal → canto superior esquerdo da Turnê
+        sairDoBooking();
+
+        const t = p1 * p1 * (3 - 2 * p1);
+        const bell = Math.sin(p1 * Math.PI);
+
+        const rad0 = (med.origTilt * Math.PI) / 180;
+        const cx0 = med.origX + med.origW * 0.5 - Math.sin(rad0) * (med.origH * 0.5 - 4);
+        const cy0 = med.origY + med.origH * 0.5;
+        const s0 = med.origW / (med.baseW || 1);
+
+        const desvioVentoX = (celular ? 42 : 96) * Math.sin(p1 * Math.PI * 1.15) * (1 - t * 0.72);
+        const subidaInicialY = -26 * Math.sin(clamp01(p1 / 0.34) * Math.PI) * (1 - t);
+
+        curCX = cx0 + (med.turneCX - cx0) * t + desvioVentoX;
+        curCY = cy0 + (med.turneCY - cy0) * Math.pow(p1, 1.14) + subidaInicialY;
+        dz = bell * (celular ? 75 : 140);
+        sc = s0 + (1 - s0) * t + bell * 0.08;
+
+        rx = rotXTurne * t + bell * 26 * Math.cos(p1 * Math.PI * 1.35);
+        ry = rotYTurne * t + bell * -44 * Math.cos(p1 * Math.PI * 1.25);
+        rz = med.origTilt * (1 - t) + rotZTurne * t + bell * -20 * Math.sin(p1 * Math.PI * 1.45);
+      } else {
+        // FASE 2: Lateral esquerda da Turnê → atravessa o rasgo → pouso no Booking (#contato)
+        if (p2 >= 0.94) entrarNoBooking();
+        else if (p2 < 0.88) sairDoBooking();
+
+        const t2 = p2 * p2 * (3 - 2 * p2);
+        const u = 1 - t2;
+        const bell2 = Math.sin(p2 * Math.PI);
+
+        // Curva quadrática em X passando pelo corredor livre à esquerda das datas e da foto
+        const ctrlX = Math.max(
+          med.baseW * 0.35 + 8,
+          2 * med.midCX - 0.5 * (med.turneCX + med.bookingCX)
+        );
+        curCX = u * u * med.turneCX + 2 * u * t2 * ctrlX + t2 * t2 * med.bookingCX;
+        curCY = med.turneCY + (med.bookingCY - med.turneCY) * t2;
+
+        // Escala suave (encolhe levemente no meio se o corredor for estreito e assenta no tamanho do Booking)
+        const ctrlS = 2 * med.midScale - 0.5 * (1 + med.bookingScale);
+        sc = u * u * 1 + 2 * u * t2 * ctrlS + t2 * t2 * med.bookingScale;
+
+        dz = bell2 * (celular ? 32 : 68);
+        rx = rotXTurne * u + bell2 * (celular ? -3 : -5);
+        ry = rotYTurne * u + bell2 * (celular ? 8 : 14);
+        rz = rotZTurne * u + (-6) * t2 + bell2 * (celular ? -4 : -7);
+      }
+
+      const tx = curCX - med.baseW * 0.5;
+      const ty = curCY - med.baseH * 0.5;
+
+      carnavalWrap.style.transform =
+        'translate3d(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px, ' + dz.toFixed(1) + 'px) ' +
+        'rotateZ(' + rz.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg) ' +
+        'scale(' + sc.toFixed(3) + ')';
+    }
+
+    // Estado inicial antes do scroll chegar na transição
+    palco.style.visibility = 'hidden';
+    carnavalWrap.style.opacity = '0';
+    medir();
+
+    const stVentania = ScrollTrigger.create({
+      trigger: secaoTurne,
+      start: () => {
+        const vh = window.innerHeight || 900;
+        const alturaDisco = secaoDisco.offsetHeight || 700;
+        const limiteDisco = Math.max(vh * 0.34, alturaDisco - 130);
+        const yInicio = Math.round(Math.min(vh * 0.72, limiteDisco));
+        return 'top ' + yInicio + 'px';
+      },
+      end: 'top 18%',
+      scrub: 0.65,
+      invalidateOnRefresh: true,
+      onRefresh: (self) => {
+        medir();
+        progressoVentania = self.progress;
+        aplicarPolaroid();
+      },
+      onUpdate: (self) => {
+        progressoVentania = self.progress;
+        aplicarPolaroid();
+      }
+    });
+
+    const stDescida = secaoContato
+      ? ScrollTrigger.create({
+          trigger: secaoTurne,
+          start: 'top 36px',
+          endTrigger: secaoContato,
+          end: () => 'top ' + Math.round((window.innerHeight || 900) * (ehCelular() ? 0.34 : 0.28)) + 'px',
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => {
+            medir();
+            progressoDescida = self.progress;
+            aplicarPolaroid();
+          },
+          onUpdate: (self) => {
+            progressoDescida = self.progress;
+            aplicarPolaroid();
+          }
+        })
+      : null;
+
+    window.__sotamFiltroVentania = (emTransicao) => {
+      filtroEmTransicao = Boolean(emTransicao);
+      if (filtroEmTransicao) {
+        progressoVentania = 0;
+        progressoDescida = 0;
+        resetarVentania();
+      } else {
+        medir();
+        stVentania.refresh();
+        if (stDescida) stDescida.refresh();
+        progressoVentania = stVentania.progress;
+        progressoDescida = stDescida ? stDescida.progress : 0;
+        aplicarPolaroid();
+      }
+    };
+
+    window.__sotamRecalcularVentania = () => {
+      medir();
+      if (ventaniaAtiva && !filtroEmTransicao) aplicarPolaroid();
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        medir();
+        if (ventaniaAtiva && !filtroEmTransicao) aplicarPolaroid();
+      });
+    }
+
+    // --- Hover / foco pausam a virada no Booking; IntersectionObserver pausa fora da tela ---
+    carnavalWrap.addEventListener('pointerenter', () => {
+      emHover = true;
+      if (timerFlip) { window.clearTimeout(timerFlip); timerFlip = null; }
+    });
+    carnavalWrap.addEventListener('pointerleave', () => {
+      emHover = false;
+      agendarProximaVirada();
+    });
+    carnavalWrap.addEventListener('focusin', () => {
+      emFoco = true;
+      if (timerFlip) { window.clearTimeout(timerFlip); timerFlip = null; }
+    });
+    carnavalWrap.addEventListener('focusout', () => {
+      emFoco = false;
+      agendarProximaVirada();
+    });
+
+    // --- Flutuação contínua em 3D na Turnê + leve inclinação no hover + observadores de visibilidade ---
+    if (carnavalFlutua && 'IntersectionObserver' in window) {
+      let turneVisivel = false;
+      let rafFlutua = 0;
+      let hoverRX = 0;
+      let hoverRY = 0;
+      let alvoHoverRX = 0;
+      let alvoHoverRY = 0;
+
+      function checarLoopFlutua() {
+        const precisaRodar = (turneVisivel || bookingVisivel) && !document.hidden;
+        if (precisaRodar && !rafFlutua) {
+          rafFlutua = window.requestAnimationFrame(loopFlutua);
+        } else if (!precisaRodar && rafFlutua) {
+          window.cancelAnimationFrame(rafFlutua);
+          rafFlutua = 0;
+        }
+      }
+
+      carnavalWrap.addEventListener('pointermove', (e) => {
+        if (progressoVentania < 0.78 && progressoDescida <= 0) return;
+        const r = carnavalWrap.getBoundingClientRect();
+        const nx = (e.clientX - (r.left + r.width * 0.5)) / Math.max(1, r.width * 0.5);
+        const ny = (e.clientY - (r.top + r.height * 0.5)) / Math.max(1, r.height * 0.5);
+        alvoHoverRY = Math.max(-12, Math.min(12, nx * 10));
+        alvoHoverRX = Math.max(-12, Math.min(12, -ny * 10));
+      });
+      carnavalWrap.addEventListener('pointerleave', () => {
+        alvoHoverRX = 0;
+        alvoHoverRY = 0;
+      });
+
+      function loopFlutua(ms) {
+        rafFlutua = 0;
+        if ((!turneVisivel && !bookingVisivel) || document.hidden) return;
+
+        const pesoTurne = clamp01((progressoVentania - 0.62) / 0.38) * (1 - clamp01(progressoDescida / 0.85));
+        const pesoHover = clamp01((progressoVentania - 0.62) / 0.38) * (1 - clamp01(progressoDescida) * 0.45);
+        hoverRX += (alvoHoverRX - hoverRX) * 0.1;
+        hoverRY += (alvoHoverRY - hoverRY) * 0.1;
+
+        if (pesoTurne > 0.005 || Math.abs(hoverRX) > 0.05 || Math.abs(hoverRY) > 0.05) {
+          const s = ms * 0.001;
+          const fx = Math.cos(s * 0.95) * 4.5 * pesoTurne;
+          const fy = Math.sin(s * 1.35) * -9.5 * pesoTurne;
+          const fz = (Math.sin(s * 1.1) * 10 + 10) * pesoTurne;
+          const frx = Math.sin(s * 1.18 + 0.7) * 4.8 * pesoTurne + hoverRX * pesoHover;
+          const fry = Math.cos(s * 1.02 + 0.3) * 6.5 * pesoTurne + hoverRY * pesoHover;
+          const frz = Math.sin(s * 0.84) * 2.8 * pesoTurne;
+
+          carnavalFlutua.style.transform =
+            'translate3d(' + fx.toFixed(2) + 'px, ' + fy.toFixed(2) + 'px, ' + fz.toFixed(1) + 'px) ' +
+            'rotateX(' + frx.toFixed(2) + 'deg) rotateY(' + fry.toFixed(2) + 'deg) rotateZ(' + frz.toFixed(2) + 'deg)';
+        } else {
+          carnavalFlutua.style.transform = 'none';
+        }
+
+        rafFlutua = window.requestAnimationFrame(loopFlutua);
+      }
+
+      const obsTurne = new IntersectionObserver(
+        (entries) => {
+          const ent = entries[entries.length - 1];
+          if (!ent) return;
+          turneVisivel = ent.isIntersecting;
+          checarLoopFlutua();
+        },
+        { rootMargin: '140px 0px' }
+      );
+      obsTurne.observe(secaoTurne);
+
+      if (secaoContato) {
+        const obsContato = new IntersectionObserver(
+          (entries) => {
+            const ent = entries[entries.length - 1];
+            if (!ent) return;
+            bookingVisivel = ent.isIntersecting;
+            checarLoopFlutua();
+            if (bookingVisivel) {
+              agendarProximaVirada();
+            } else if (timerFlip) {
+              window.clearTimeout(timerFlip);
+              timerFlip = null;
+            }
+          },
+          { rootMargin: '40px 0px', threshold: 0.05 }
+        );
+        obsContato.observe(secaoContato);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        checarLoopFlutua();
+        if (document.hidden) {
+          if (timerFlip) { window.clearTimeout(timerFlip); timerFlip = null; }
+        } else {
+          agendarProximaVirada();
+        }
+      });
+    } else if (secaoContato) {
+      bookingVisivel = true;
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (timerFlip) { window.clearTimeout(timerFlip); timerFlip = null; }
+        } else {
+          agendarProximaVirada();
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      INICIALIZAÇÃO
      ------------------------------------------------------------------------ */
   function init() {
@@ -1052,6 +2253,7 @@
     initGuirlandas(canAnimate);
     initPetalasESementes(canAnimate);
     initVaral(canAnimate, prefersReducedMotion);
+    initVentaniaVaralTurne(canAnimate, prefersReducedMotion);
 
     if (canAnimate) {
       window.ScrollTrigger.refresh();

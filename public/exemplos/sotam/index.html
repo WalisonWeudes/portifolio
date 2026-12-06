@@ -1289,6 +1289,12 @@
         </div>
       </div>
 
+      <!-- Palco 3D da ventania (polaroids soprada + pétalas, sementes e girassóis voando) -->
+      <div class="ventania-palco" id="ventania-palco" aria-hidden="true"></div>
+
+      <!-- Âncora de pouso da polaroid no canto superior esquerdo da Turnê -->
+      <span class="turne-carnaval__ancora" id="turne-carnaval-ancora" aria-hidden="true"></span>
+
       <div class="container turne__cartaz">
         <header class="turne__topo" data-reveal-group>
           <p class="turne__apresenta" data-reveal>SOTAM APRESENTA</p>
@@ -1345,6 +1351,7 @@
       <div class="rasgo rasgo--cafe" aria-hidden="true"></div>
       <div class="container contato__grid">
         <div class="contato__intro" data-reveal-group>
+          <div class="contato__polaroid-slot" id="contato-polaroid-slot" aria-hidden="true"></div>
           <p class="eyebrow eyebrow--dark" data-reveal>BOOKING &amp; SHOWS · KZN RECORDS</p>
           <h2 class="contato__title" id="contato-title" data-reveal>Leve o Sotam pra sua cidade</h2>
           <div class="contato__bilhete" data-reveal>
@@ -1493,6 +1500,68 @@
         </div>
       </div>
     </section>
+
+    <!-- Polaroid de "Até o Próximo Carnaval, Vol. 3": varal → Turnê → Booking (vira em 3D mostrando shows) -->
+    <div class="turne-carnaval" id="turne-polaroid-carnaval">
+      <div class="turne-carnaval__flutua">
+        <div class="turne-carnaval__flipper" id="turne-carnaval-flipper">
+          <article class="varal__polaroid turne-carnaval__card turne-carnaval__face turne-carnaval__face--frente">
+            <div class="varal__foto-slot">
+              <button
+                class="disco-card__capa turne-carnaval__btn"
+                id="turne-carnaval-btn"
+                type="button"
+                data-cursor="tocar"
+                aria-label="Ouvir prévia de Bloco dos Apaixonados — Até o Próximo Carnaval, Vol. 3"
+                aria-pressed="false"
+              >
+                <img
+                  id="turne-carnaval-img-a"
+                  src="img/capas/ate-o-proximo-carnaval-3.webp"
+                  alt="Capa de Até o Próximo Carnaval, Vol. 3 — boneco LEGO segurando uma margarida"
+                  width="600"
+                  height="600"
+                  decoding="async"
+                >
+                <span class="disco-card__play turne-carnaval__play" id="turne-carnaval-status" aria-hidden="true">▶ Bloco dos Apaixonados</span>
+              </button>
+            </div>
+            <div class="disco-card__body">
+              <h3 class="disco-card__title" id="turne-carnaval-titulo-a">Até o Próximo Carnaval, Vol. 3 · 2026</h3>
+              <p class="disco-card__meta" id="turne-carnaval-meta-a">Álbum · 2026</p>
+            </div>
+          </article>
+
+          <article class="varal__polaroid turne-carnaval__card turne-carnaval__face turne-carnaval__face--verso" aria-hidden="true">
+            <div class="varal__foto-slot">
+              <button
+                class="disco-card__capa turne-carnaval__btn"
+                id="turne-carnaval-btn-verso"
+                type="button"
+                data-cursor="tocar"
+                tabindex="-1"
+                aria-label="Ouvir prévia de Bloco dos Apaixonados"
+                aria-pressed="false"
+              >
+                <img
+                  id="turne-carnaval-img-b"
+                  src="img/capas/ate-o-proximo-carnaval-3.webp"
+                  alt=""
+                  width="600"
+                  height="600"
+                  decoding="async"
+                >
+                <span class="disco-card__play turne-carnaval__play" id="turne-carnaval-status-verso" aria-hidden="true">▶ Bloco dos Apaixonados</span>
+              </button>
+            </div>
+            <div class="disco-card__body">
+              <h3 class="disco-card__title" id="turne-carnaval-titulo-b">Audio Club · SP</h3>
+              <p class="disco-card__meta" id="turne-carnaval-meta-b">Ao vivo · São Paulo</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- 12. RODAPÉ -->

@@ -8422,3 +8422,504 @@ html.lenis, html.lenis body { scroll-behavior: auto !important; }
     rotate: 0deg;
   }
 }
+
+/* ===== VENTANIA DO VARAL → TURNÊ + POLAROID 3D FLUTUANDO ===== */
+#turne {
+  z-index: 3;
+}
+
+/* Quando a ventania começa, só os pregadores ficam presos nos cordões do varal */
+#discografia.is-ventania .varal__item .varal__polaroid {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+  rotate: 0deg;
+}
+
+#discografia.is-ventania .varal__item .varal__polaroid > :not(.varal__pregador) {
+  visibility: hidden;
+}
+
+/* Palco 3D sobre a divisa Discografia → Turnê */
+.ventania-palco {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: visible;
+  perspective: 1150px;
+  perspective-origin: 50% -15%;
+}
+
+.ventania-fitas {
+  position: absolute;
+  left: 0;
+  top: -680px;
+  width: 100%;
+  height: 1180px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ventania-fita {
+  fill: none;
+  stroke: rgba(244, 174, 82, 0.36);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 6px rgba(244, 174, 82, 0.18));
+}
+
+.ventania-fita--clara {
+  stroke: rgba(254, 243, 226, 0.42);
+  stroke-width: 1.6;
+}
+
+/* Clones das outras 9 polaroids levadas pelo vento + card 3D do Carnaval */
+.ventania-clone,
+.turne-carnaval__card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 16px;
+  background: linear-gradient(175deg, #FDF9F0 0%, #F6EDE0 100%);
+  border: 1px solid rgba(42, 26, 14, 0.16);
+  border-radius: 2px;
+  rotate: 0deg;
+  transform: none;
+}
+
+.ventania-clone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  box-shadow:
+    0 22px 34px -12px rgba(22, 10, 4, 0.46),
+    0 3px 8px rgba(22, 10, 4, 0.2);
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.ventania-clone .disco-card__capa,
+.turne-carnaval__card .disco-card__capa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: var(--cafe);
+  box-shadow: none;
+}
+
+.ventania-clone .disco-card__capa img,
+.turne-carnaval__card .disco-card__capa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ventania-clone .disco-card__play {
+  display: none;
+}
+
+.ventania-clone .disco-card__body,
+.turne-carnaval__card .disco-card__body {
+  padding: 0.78rem 0.2rem 0.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  text-align: left;
+}
+
+.ventania-clone .disco-card__title,
+.turne-carnaval__card .disco-card__title {
+  margin: 0;
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: clamp(0.9rem, 1.02vw, 1.04rem);
+  line-height: 1.18;
+  color: var(--cafe);
+  text-wrap: balance;
+}
+
+.ventania-clone .disco-card__meta,
+.turne-carnaval__card .disco-card__meta {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(42, 26, 14, 0.78);
+}
+
+/* Pétalas, sementes, folhas e girassóis soprado pela brisa */
+.ventania-part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.ventania-part img,
+.ventania-part svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(20, 9, 3, 0.34));
+}
+
+.ventania-part--girassol img {
+  filter: drop-shadow(0 14px 18px rgba(20, 9, 3, 0.42));
+}
+
+/* Polaroid de "Até o Próximo Carnaval, Vol. 3" flutuando no canto de Bloco dos Apaixonados */
+.turne-carnaval {
+  position: absolute;
+  left: max(2.2rem, calc(50% - min(40.5vw, 660px)));
+  top: clamp(7.8rem, 11.5vw, 10.8rem);
+  width: clamp(166px, 13.8vw, 204px);
+  z-index: 11;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.turne-carnaval.is-interativa {
+  pointer-events: auto;
+}
+
+.turne-carnaval__flutua {
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.turne-carnaval__card {
+  position: relative;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  box-shadow:
+    -10px 24px 38px rgba(8, 2, 2, 0.68),
+    0 4px 10px rgba(8, 2, 2, 0.42),
+    0 0 0 1px rgba(254, 243, 226, 0.08);
+  transition: box-shadow 0.35s ease;
+}
+
+/* Borda sutil de espessura de papel ao inclinar em 3D */
+.turne-carnaval__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(42, 20, 8, 0.08) 100%
+  );
+}
+
+.turne-carnaval__btn {
+  position: relative;
+  cursor: pointer;
+}
+
+.turne-carnaval__play {
+  position: absolute;
+  left: 0.42rem;
+  right: 0.42rem;
+  bottom: 0.42rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(26, 8, 6, 0.86);
+  color: #FEF3E2;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.turne-carnaval.is-interativa:hover .turne-carnaval__play,
+.turne-carnaval.is-interativa:focus-within .turne-carnaval__play,
+.turne-carnaval.is-tocando .turne-carnaval__play {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.turne-carnaval.is-tocando .turne-carnaval__play {
+  background: #D4621A;
+  color: #FFF8EE;
+}
+
+.turne-carnaval.is-tocando .turne-carnaval__card {
+  box-shadow:
+    -10px 26px 42px rgba(8, 2, 2, 0.74),
+    0 0 28px rgba(244, 174, 82, 0.32);
+}
+
+@media (min-width: 700px) and (max-width: 980px) {
+  .turne-carnaval {
+    left: 1.5rem;
+    top: 6.2rem;
+    width: clamp(130px, 15.5vw, 158px);
+  }
+  .ventania-clone,
+  .turne-carnaval__card {
+    padding: 7px 7px 12px;
+  }
+  .ventania-clone .disco-card__title,
+  .turne-carnaval__card .disco-card__title {
+    font-size: 0.82rem;
+  }
+  .ventania-clone .disco-card__meta,
+  .turne-carnaval__card .disco-card__meta {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .turne-carnaval {
+    left: 0.65rem;
+    top: 15.6rem;
+    width: 98px;
+  }
+  .turne-carnaval__card,
+  .ventania-clone {
+    padding: 6px 6px 10px;
+  }
+  .turne-carnaval__card .disco-card__body,
+  .ventania-clone .disco-card__body {
+    padding: 0.48rem 0.1rem 0.05rem;
+    gap: 0.14rem;
+  }
+  .turne-carnaval__card .disco-card__title,
+  .ventania-clone .disco-card__title {
+    font-size: 0.68rem;
+    line-height: 1.12;
+  }
+  .turne-carnaval__card .disco-card__meta,
+  .ventania-clone .disco-card__meta {
+    font-size: 0.62rem;
+  }
+  .turne-carnaval__play {
+    font-size: 0.58rem;
+    padding: 0.22rem 0.36rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ventania-palco {
+    display: none;
+  }
+  .turne-carnaval {
+    pointer-events: auto;
+    transform: rotate(24deg);
+  }
+}
+
+/* ===== POLAROID DO CARNAVAL → BOOKING (agy) ===== */
+#conteudo {
+  position: relative;
+}
+
+/* Âncora invisível no canto da Turnê para medir o ponto de pouso sem interferência de transforms */
+.turne-carnaval__ancora {
+  position: absolute;
+  left: max(2.2rem, calc(50% - min(40.5vw, 660px)));
+  top: clamp(7.8rem, 11.5vw, 10.8rem);
+  width: clamp(166px, 13.8vw, 204px);
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Polaroid posicionada no palco absoluto de <main>, acima de #discografia, #turne e #contato */
+#turne-polaroid-carnaval.turne-carnaval {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(166px, 13.8vw, 204px);
+  z-index: 14;
+  transform-origin: 50% 50%;
+}
+
+/* Coluna livre à esquerda do título no Booking (> 700px) */
+#contato .contato__intro {
+  position: relative;
+}
+
+.contato__polaroid-slot {
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 701px) {
+  #contato .contato__grid {
+    max-width: min(1360px, 100%);
+    padding-left: max(
+      clamp(1rem, 4vw, 2.5rem),
+      calc(clamp(176px, 21vw, 310px) - max(0px, (100vw - 1360px) / 2))
+    );
+    padding-right: clamp(1rem, 4vw, 2.5rem);
+  }
+}
+
+/* Frente e verso em 3D (virada de 180° ao pousar no Booking) */
+.turne-carnaval__flipper {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transition: transform 0.88s cubic-bezier(0.36, 1.15, 0.42, 1);
+  will-change: transform;
+}
+
+.turne-carnaval__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.turne-carnaval__face--frente {
+  transform: rotateY(0deg) translateZ(0.6px);
+}
+
+.turne-carnaval__face--verso {
+  transform: rotateY(180deg) translateZ(0.6px);
+}
+
+.turne-carnaval__face[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+/* Foto quadrada estável mesmo com imagens de fallback em proporções diferentes */
+.turne-carnaval__face .disco-card__capa {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.turne-carnaval__face .disco-card__capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Altura mínima estável para não tremer quando a legenda alterna entre 1 e 2 linhas */
+.turne-carnaval__face .disco-card__title {
+  min-height: 2.36em;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Sombra de papel mais quente quando pousada sobre o fundo laranja do Booking */
+.turne-carnaval.is-no-booking .turne-carnaval__card {
+  box-shadow:
+    0 2px 4px rgba(42, 18, 5, 0.34),
+    -6px 16px 28px rgba(48, 16, 4, 0.38),
+    0 0 0 1px rgba(42, 26, 14, 0.14);
+}
+
+.turne-carnaval.is-no-booking.is-tocando .turne-carnaval__card {
+  box-shadow:
+    0 2px 4px rgba(42, 18, 5, 0.38),
+    -6px 18px 30px rgba(48, 16, 4, 0.44),
+    0 0 24px rgba(254, 243, 226, 0.38);
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+  .turne-carnaval__ancora {
+    left: 1.5rem;
+    top: 6.2rem;
+    width: clamp(130px, 15.5vw, 158px);
+  }
+
+  #turne-polaroid-carnaval.turne-carnaval {
+    left: 0;
+    top: 0;
+    width: clamp(130px, 15.5vw, 158px);
+  }
+}
+
+@media (max-width: 700px) {
+  .turne-carnaval__ancora {
+    left: 0.65rem;
+    top: 15.6rem;
+    width: 98px;
+  }
+
+  #turne-polaroid-carnaval.turne-carnaval {
+    left: 0;
+    top: 0;
+    width: 98px;
+  }
+
+  #turne-polaroid-carnaval .turne-carnaval__card {
+    padding: 6px 6px 10px;
+  }
+
+  #turne-polaroid-carnaval .turne-carnaval__card .disco-card__body {
+    padding: 0.48rem 0.1rem 0.05rem;
+    gap: 0.14rem;
+  }
+
+  #turne-polaroid-carnaval .turne-carnaval__card .disco-card__title {
+    font-size: 0.68rem;
+    line-height: 1.12;
+    min-height: 2.25em;
+  }
+
+  #turne-polaroid-carnaval .turne-carnaval__card .disco-card__meta {
+    font-size: 0.62rem;
+  }
+
+  #turne-polaroid-carnaval .turne-carnaval__play {
+    font-size: 0.58rem;
+    padding: 0.22rem 0.36rem;
+  }
+
+  .contato__polaroid-slot {
+    display: block;
+    width: 110px;
+    height: 156px;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #turne-polaroid-carnaval.turne-carnaval {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .turne-carnaval__flipper {
+    transition: none;
+    transform: none !important;
+  }
+
+  .turne-carnaval__face--verso {
+    display: none;
+  }
+}

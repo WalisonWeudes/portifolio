@@ -676,6 +676,7 @@
      9. DISCOGRAFIA (FILTROS NO VARAL COM ANIMAÇÃO SUAVE)
      ------------------------------------------------------------------------ */
   function initDiscography() {
+    const secaoDisco = document.getElementById('discografia');
     const chips = Array.from(document.querySelectorAll('.filter-chip'));
     const cards = Array.from(document.querySelectorAll('#disco-grid .disco-card'));
     if (!chips.length || !cards.length) return;
@@ -686,13 +687,39 @@
       if (window.sotamVaral && typeof window.sotamVaral.atualizar === 'function') {
         window.sotamVaral.atualizar(animarBalanco);
       }
+      if (lenisInstance && typeof lenisInstance.resize === 'function') {
+        lenisInstance.resize();
+      }
       if (hasScrollTrigger) window.ScrollTrigger.refresh();
     }
 
     function applyFilter(filter) {
       const seq = ++filtroSeq;
       const gsap = canAnimate ? window.gsap : null;
-      if (gsap) gsap.killTweensOf(cards);
+      if (gsap) {
+        gsap.killTweensOf(cards);
+        if (secaoDisco) gsap.killTweensOf(secaoDisco, 'height');
+      }
+
+      if (window.__sotamFiltroVentania) window.__sotamFiltroVentania(true);
+
+      // Se o usuário já tinha rolado um pouco para baixo na Discografia antes de filtrar,
+      // reajusta suavemente a rolagem para manter o cabeçalho e o varal filtrado enquadrados
+      if (secaoDisco) {
+        const topoAtual = secaoDisco.getBoundingClientRect().top;
+        if (topoAtual < 24 && topoAtual > -secaoDisco.offsetHeight) {
+          if (lenisInstance) {
+            lenisInstance.scrollTo(secaoDisco, { offset: -56, duration: 0.55 });
+          } else {
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + topoAtual - 56),
+              behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+          }
+        }
+      }
+
+      const alturaAntes = secaoDisco ? secaoDisco.offsetHeight : 0;
 
       const saindo = [];
       const entrando = [];
@@ -705,11 +732,23 @@
         if (show && estavaOculto) entrando.push(card);
       });
 
+      const concluirFiltro = () => {
+        if (seq !== filtroSeq) return;
+        if (secaoDisco) secaoDisco.style.height = '';
+        if (lenisInstance && typeof lenisInstance.resize === 'function') {
+          lenisInstance.resize();
+        }
+        if (window.__sotamFiltroVentania) window.__sotamFiltroVentania(false);
+        if (hasScrollTrigger) window.ScrollTrigger.refresh();
+      };
+
       const aplicarTroca = () => {
         if (seq !== filtroSeq) return;
         const useFlip = canAnimate && hasFlip;
         const visiveisAntes = cards.filter((c) => !c.classList.contains('is-hidden'));
         const state = useFlip ? window.Flip.getState(visiveisAntes) : null;
+
+        if (secaoDisco) secaoDisco.style.height = '';
 
         cards.forEach((card) => {
           const category = card.getAttribute('data-category');
@@ -720,6 +759,27 @@
 
         finalizarLayout(true);
 
+        const alturaDepois = secaoDisco ? secaoDisco.offsetHeight : 0;
+        const animarAltura = gsap && secaoDisco && Math.abs(alturaDepois - alturaAntes) > 8;
+
+        if (animarAltura) {
+          gsap.fromTo(
+            secaoDisco,
+            { height: alturaAntes },
+            {
+              height: alturaDepois,
+              duration: 0.48,
+              ease: 'power3.out',
+              onUpdate: () => {
+                if (lenisInstance && typeof lenisInstance.resize === 'function') {
+                  lenisInstance.resize();
+                }
+              },
+              onComplete: concluirFiltro
+            }
+          );
+        }
+
         if (useFlip && state) {
           window.Flip.from(state, {
             duration: 0.48,
@@ -727,9 +787,11 @@
             stagger: 0.03,
             simple: true,
             onComplete: () => {
-              if (hasScrollTrigger) window.ScrollTrigger.refresh();
+              if (!animarAltura) concluirFiltro();
             }
           });
+        } else if (!animarAltura) {
+          concluirFiltro();
         }
 
         if (gsap && entrando.length) {
