@@ -53,9 +53,32 @@ export function sceneTop(el) {
 export function useScrollScenes() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // No celular as cenas (seções presas e cobertas) travavam a rolagem:
+    // lá a página rola contínua, sem efeito. Liga/desliga ao cruzar 900px.
+    const mobile = window.matchMedia('(max-width: 900px)')
+    let teardown = null
+    const sync = () => {
+      if (mobile.matches) {
+        teardown?.()
+        teardown = null
+      } else if (!teardown) {
+        teardown = setupScenes()
+      }
+    }
+    sync()
+    mobile.addEventListener('change', sync)
+    return () => {
+      mobile.removeEventListener('change', sync)
+      teardown?.()
+    }
+  }, [])
+}
+
+function setupScenes() {
+  {
     const root = document.documentElement
     const scenes = SCENE_IDS.map((id) => document.getElementById(id)).filter(Boolean)
-    if (scenes.length < 2) return
+    if (scenes.length < 2) return null
 
     // fundo opaco para cobrir a seção anterior: usa o fundo próprio da seção
     // (Figma e Contato são claros) e, se ela for transparente, o fundo do site
@@ -180,6 +203,15 @@ export function useScrollScenes() {
         el.style.removeProperty('--cover')
         el.style.removeProperty('--scene-bg')
       })
+      // imagens e títulos voltam ao estado final, sem depender da rolagem
+      document.querySelectorAll('.scrub-open').forEach((el) => {
+        el.classList.remove('scrub-open')
+        el.style.removeProperty('--open')
+      })
+      document.querySelectorAll('.scrub-fill').forEach((el) => {
+        el.classList.remove('scrub-fill')
+        el.style.removeProperty('--fill')
+      })
     }
-  }, [])
+  }
 }

@@ -28,18 +28,11 @@ export default function HeroSection() {
             <ShinyText text={t('hero.available')} color="#f5f5f2" shineColor="#e62429" speed={3} delay={1.5} shineWidth={30} />
           </span>
         </div>
-        {/* celular: chamada para o WhatsApp logo no topo, visível sem rolar */}
-        <a className="hero__whats" href={PHONE.href} target="_blank" rel="noopener noreferrer">
-          <span className="hero__whats-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20.5Zm5-6.7c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.9-2c-.2-.6-.5-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
-            </svg>
-          </span>
-          <span className="hero__whats-text">
-            <b>{t('hero.whats')}</b>
-            <small>{t('hero.whatsSub')}</small>
-          </span>
-          <span className="hero__whats-arrow" aria-hidden="true">↗</span>
+        {/* celular: atalho discreto para o WhatsApp (só o símbolo) */}
+        <a className="hero__whats" href={PHONE.href} target="_blank" rel="noopener noreferrer" aria-label={t('hero.whats')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20.5Zm5-6.7c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.9-2c-.2-.6-.5-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" />
+          </svg>
         </a>
         {/* no desktop o botão fica no alto para aparecer sem rolar; no celular, o de dentro das ações */}
         <a className="hero__products hero__products--top" href="#produtos" onClick={goToSection}>
