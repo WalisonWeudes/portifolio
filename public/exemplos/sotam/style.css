@@ -8923,3 +8923,5 @@ html.lenis, html.lenis body { scroll-behavior: auto !important; }
     display: none;
   }
 }
+/* capa do clipe enquanto o vídeo do YouTube prepara (mesmo enquadramento do iframe) */
+.tv__video { background: #120a06 center / cover no-repeat; }

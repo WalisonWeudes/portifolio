@@ -49,7 +49,7 @@
 
     // o player do YouTube mostra botões (voltar/pausa/avançar) nos primeiros segundos
     // de cada reprodução: o vídeo só aparece depois que eles somem
-    const ESPERA_BOTOES = 3400;
+    const ESPERA_BOTOES = 2800;
     let player = null;
     let revelar = 0;
     let geracao = 0;
@@ -57,7 +57,6 @@
     function esconde() {
       clearTimeout(revelar);
       video.classList.add('is-oculto');
-      chiadoContinuo(true);
     }
     function mostraDepois(ms) {
       clearTimeout(revelar);
@@ -74,6 +73,11 @@
       if (player && player.destroy) { try { player.destroy(); } catch (e) {} }
       player = null;
       video.innerHTML = '';
+      // capa 16:9 do clipe (a grande; se não existir, a média, que nunca tem faixas pretas)
+      video.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + c.id + '/mqdefault.jpg")';
+      const capa = new Image();
+      capa.onload = () => { if (capa.naturalWidth > 200 && atual === i) video.style.backgroundImage = 'url("' + capa.src + '")'; };
+      capa.src = 'https://i.ytimg.com/vi/' + c.id + '/maxresdefault.jpg';
       esconde();
       const f = document.createElement('iframe');
       f.src = src(c.id);
@@ -171,11 +175,17 @@
     document.getElementById('tv-prox').addEventListener('click', () => trocar(1));
     document.getElementById('tv-ant').addEventListener('click', () => trocar(-1));
 
-    // só liga (e só carrega o YouTube) quando a TV chega perto da tela
+    // o vídeo começa a carregar bem antes da TV aparecer; o efeito de ligar roda quando ela entra na tela
+    let carregada = false;
+    function preparar() {
+      if (carregada) return;
+      carregada = true;
+      sintonizar(atual);
+    }
     function ligar() {
       if (ligada) return;
       ligada = true;
-      sintonizar(atual);
+      preparar();
       if (reduz) return;
       tela.classList.remove('is-desligada');
       tela.classList.add('is-ligando');
@@ -183,7 +193,13 @@
     }
 
     if (!reduz) tela.classList.add('is-desligada');
+    const ocioso = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+    ocioso(() => carregaApi());
     if ('IntersectionObserver' in window) {
+      const pre = new IntersectionObserver((entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) { preparar(); pre.disconnect(); }
+      }, { rootMargin: '1200px 0px 1200px 0px' });
+      pre.observe(tela);
       const io = new IntersectionObserver((entradas) => {
         if (entradas.some((e) => e.isIntersecting)) { ligar(); io.disconnect(); }
       }, { rootMargin: '0px 0px -25% 0px' });
